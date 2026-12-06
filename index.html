@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>운동관리_v1.1</title>
+<title>운동관리_v1.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -241,7 +241,7 @@ main>section{display:grid;gap:14px}
 .delta{font-weight:600;color:var(--ink-2);white-space:nowrap}
 .delta.good{color:var(--good)}
 .delta .arr{font-size:.78em}
-.tablewrap{overflow-x:auto;margin-top:12px}
+.tablewrap{overflow-x:auto;margin-top:12px;position:relative}   /* 화면 읽기용 숨은 글자(.vh)도 표 안에 머물게 — 좁은 폰에서 페이지가 옆으로 밀리지 않게 */
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 .tbl th:first-child,.tbl td:first-child{padding-left:2px}
@@ -271,6 +271,7 @@ main>section{display:grid;gap:14px}
 .rename input{flex:1 1 200px;min-width:0;height:44px;padding:0 12px;font-size:16px;border:1px solid var(--field-line);border-radius:6px;background:var(--surface)}
 .rename p{font-size:12.5px;color:var(--ink-3)}
 .two,.three,.pair{display:grid;gap:18px}
+.two>*,.three>*{min-width:0}   /* 창이 좁아지면 그래프도 따라 줄어들게 */
 .pair{gap:14px;align-items:start}
 figcaption{font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
 
@@ -299,6 +300,8 @@ figcaption{font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:4px
 .tip-rows div{display:flex;justify-content:space-between;gap:14px}
 .tip-rows span:first-child{color:var(--tip-ink-2)}
 .tip-rows span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip-rows .long span:first-child{white-space:nowrap}
+.tip-rows .long span:last-child{white-space:normal}
 
 /* 체성분 */
 .bd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:12px}
@@ -380,7 +383,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
 
 <header class="top">
   <div class="top-in">
-    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.1</span></h1>
+    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.2</span></h1>
     <nav class="tabs" id="tabs" aria-label="화면 이동">
       <a href="#log" data-tab="log" aria-current="page">기록</a>
       <a href="#stats" data-tab="stats">통계</a>
@@ -531,9 +534,10 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <h2 class="display" id="st-month">&nbsp;</h2>
         <button type="button" class="stepbtn" id="st-next" aria-label="다음 달">›</button>
       </div>
-      <div class="seg" id="st-mode" role="group" aria-label="그래프 묶는 단위">
-        <button type="button" data-mode="day" aria-pressed="true">날짜별</button>
-        <button type="button" data-mode="month" aria-pressed="false">월별</button>
+      <div class="seg" id="st-mode" role="group" aria-label="그래프 기간">
+        <button type="button" data-mode="day" aria-pressed="true" title="고른 달을 날짜별로">1개월</button>
+        <button type="button" data-mode="3m" aria-pressed="false" title="고른 달과 앞의 두 달을 날짜별로">3개월</button>
+        <button type="button" data-mode="month" aria-pressed="false" title="고른 달까지 12개월을 월별로">12개월</button>
       </div>
       <div class="selwrap">
         <label for="st-ex">종목</label>
@@ -743,7 +747,7 @@ const K = {
 };
 /* 하던 입력과 아직 못 쓴 저장분을 두는 곳: 로그인 유지를 끈 사람 것은 창을 닫으면 사라지는 쪽에 둔다 */
 const tmp = () => (me.id && !me.keep ? SS : LS);
-const prefs = { count: 5, unsaved: 0, firstUnsaved: 0, backupAt: 0, seenNote: 0 };
+const prefs = { count: 5, unsaved: 0, firstUnsaved: 0, backupAt: 0, seenNote: 0, stMode: 'day' };
 const savePrefs = () => LS.set(K.ui, prefs);
 /* 일반 웹사이트(GitHub Pages 등)에 올린 판은 이 표시가 있고, 기록을 이 브라우저에 둔다 */
 const DEVICE = !!document.querySelector('meta[name="wl-store"][content="device"]');
@@ -1695,7 +1699,8 @@ function niceTicks(lo, hi, n) {
   for (let v = a; v <= b + step * 1e-6; v += step) out.push(Math.round(v * 1e6) / 1e6);
   return { ticks: out, step };
 }
-/* cfg: { type:'bar'|'line', slots, pts:[{ i, v, emph, aria, tip:{ title, value, rows } }], xt:[{ i, text, sub, strong }], unit, height, empty, aria, fmt } */
+/* cfg: { type:'bar'|'line', slots, pts:[{ i, v, emph, aria, tip:{ title, value, rows } }], xt:[{ i, text, sub, strong, minor }], seps:[i], unit, height, empty, aria, fmt }
+   seps: 그 칸 왼쪽에 세로 구분선(달이 바뀌는 곳). minor: 칸이 좁으면 먼저 빼는 보조 눈금 */
 function drawChart(host, cfg) {
   host._cfg = cfg;
   const W = Math.floor(host.clientWidth);
@@ -1732,19 +1737,21 @@ function drawChart(host, cfg) {
     s.append(svg('text', { x: L - 6, y: y + 3.5, class: 'tick', 'text-anchor': 'end' }, tickTexts[k]));
   });
   s.append(svg('text', { x: L - 6, y: 9, class: 'tick', 'text-anchor': 'end' }, tons ? '톤' : cfg.unit));
-  // 가로축 눈금: 글자가 겹치면 뒤에서부터 건너뛰며 남긴다
-  const xt = cfg.xt.slice().sort((a, b) => a.i - b.i);
-  if (xt.length) {
+  for (const i of cfg.seps || []) { const x = Math.round(L + band * i) + 0.5; s.append(svg('line', { x1: x, x2: x, y1: T, y2: T + ph, class: 'grid' })); }
+  // 가로축 눈금: 글자가 겹치면 보조 눈금부터 빼고, 그래도 겹치면 뒤에서부터 건너뛰며 남긴다
+  const skipOf = (list) => {
     let gap = Infinity;
-    for (let k = 1; k < xt.length; k++) gap = Math.min(gap, X(xt[k].i) - X(xt[k - 1].i));
-    const need = Math.max(...xt.map((t) => String(t.text).length)) * 7.4 + 8;
-    const skip = gap === Infinity ? 1 : Math.max(1, Math.ceil(need / gap));
-    xt.forEach((t, k) => {
-      if ((xt.length - 1 - k) % skip !== 0 && !t.strong) return;
-      s.append(svg('text', { x: X(t.i), y: T + ph + 15, class: 'tick' + (t.strong ? ' strong' : ''), 'text-anchor': 'middle' }, t.text));
-      if (t.sub) s.append(svg('text', { x: X(t.i), y: T + ph + 29, class: 'tick', 'text-anchor': 'middle' }, t.sub));
-    });
-  }
+    for (let k = 1; k < list.length; k++) gap = Math.min(gap, X(list[k].i) - X(list[k - 1].i));
+    const need = Math.max(...list.map((t) => String(t.text).length)) * 7.4 + 8;
+    return gap === Infinity ? 1 : Math.max(1, Math.ceil(need / gap));
+  };
+  let xt = cfg.xt.slice().sort((a, b) => a.i - b.i), skip = xt.length ? skipOf(xt) : 1;
+  if (skip > 1 && xt.some((t) => t.minor)) { xt = xt.filter((t) => !t.minor); skip = xt.length ? skipOf(xt) : 1; }
+  xt.forEach((t, k) => {
+    if ((xt.length - 1 - k) % skip !== 0 && !t.strong) return;
+    s.append(svg('text', { x: X(t.i), y: T + ph + 15, class: 'tick' + (t.strong ? ' strong' : ''), 'text-anchor': 'middle' }, t.text));
+    if (t.sub) s.append(svg('text', { x: X(t.i), y: T + ph + 29, class: 'tick', 'text-anchor': 'middle' }, t.sub));
+  });
   const cross = isBar ? null : svg('line', { class: 'cross', y1: T, y2: T + ph, x1: 0, x2: 0, visibility: 'hidden' });
   if (cross) s.append(cross);
   const marks = new Map();
@@ -1783,7 +1790,7 @@ function drawChart(host, cfg) {
       if (tipHide && tipHide !== hide) tipHide();
       tipHide = hide;
       clear(tip).append(el('div', { class: 'tip-title', text: p.tip.title }), el('div', { class: 'tip-value', text: p.tip.value }));
-      if (p.tip.rows && p.tip.rows.length) tip.append(el('div', { class: 'tip-rows' }, p.tip.rows.map((r) => el('div', null, el('span', { text: r[0] }), el('span', { text: r[1] })))));
+      if (p.tip.rows && p.tip.rows.length) tip.append(el('div', { class: 'tip-rows' }, p.tip.rows.map((r) => el('div', r[2] ? { class: r[2] } : null, el('span', { text: r[0] }), el('span', { text: r[1] })))));
       tip.hidden = false; m.node.classList.add('hot');
       if (cross) { cross.setAttribute('x1', m.x); cross.setAttribute('x2', m.x); cross.setAttribute('visibility', 'visible'); }
       const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -1807,7 +1814,9 @@ function drawChart(host, cfg) {
 const chartHosts = ['ch-vol', 'ch-top', 'ch-exvol', 'ch-cardio', 'ch-weight', 'ch-muscle', 'ch-fat'];
 function redrawCharts() { for (const id of chartHosts) { const h = $(id); if (h && h._cfg && Math.floor(h.clientWidth) && Math.floor(h.clientWidth) !== h._w) drawChart(h, h._cfg); } }
 
-/* ───────────── 통계 화면 ───────────── */
+/* ───────────── 통계 화면 ─────────────
+   그래프 기간(mode): day = 고른 달 날짜별(1개월), 3m = 고른 달과 앞의 두 달 날짜별(3개월), month = 고른 달까지 12개월 월별 */
+const ST_MODES = ['day', '3m', 'month'];
 const stats = { ym: ymOf(todayStr()), mode: 'day', ex: null };
 function deltaEl(diff, text, goodUp) {
   const dir = diff > 1e-9 ? 'up' : diff < -1e-9 ? 'down' : 'same';
@@ -1823,6 +1832,17 @@ function tile(label, value, unit, delta, note) {
     el('div', { class: 'tile-delta' }, delta || null, delta ? ' ' : null, note || ''));
 }
 function monthWindow(ym, n) { const out = []; for (let i = n - 1; i >= 0; i--) out.push(addMonths(ym, -i)); return out; }
+/* 3개월 날짜별 그래프의 가로축: 칸 하나가 하루, 달이 바뀌는 곳에 구분선, 눈금은 달 이름과 15일 */
+function threeMonths(ym) {
+  const months = monthWindow(ym, 3), d0 = months[0] + '-01', d1 = ym + '-' + pad2(daysInMonth(ym)), xt = [], seps = [];
+  months.forEach((mm, k) => {
+    const i = dayDiff(mm + '-01', d0);
+    if (k) seps.push(i);
+    xt.push({ i, text: +mm.slice(5) + '월', sub: k === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '' }, { i: i + 14, text: '15', minor: true });
+  });
+  const label = fmtYm(months[0]) + ' ~ ' + (months[0].slice(0, 4) === ym.slice(0, 4) ? +ym.slice(5) + '월' : fmtYm(ym));
+  return { months, label, slots: dayDiff(d1, d0) + 1, xt, seps, has: (date) => date >= d0 && date <= d1, at: (date) => dayDiff(date, d0) };
+}
 /* 비교 기준: 지난 달이면 전월 전체, 진행 중인 이번 달이면 전월의 같은 날짜까지 */
 function compareBase(ym) {
   const today = todayStr(), prevYm = addMonths(ym, -1), full = idx.months.get(prevYm) || null;
@@ -1892,27 +1912,41 @@ function renderCardioStats(ym) {
         el('thead', null, el('tr', null, el('th', { scope: 'col', text: '종목별 합계' }), el('th', { scope: 'col', class: 'num', text: '한 날' }), el('th', { scope: 'col', class: 'num', text: '시간 (분)' }))),
         body));
     }
+  } else if (stats.mode === '3m') {
+    const sp = threeMonths(ym), list = idx.days.filter((d) => sp.has(d.date) && d.cmin), tot = list.reduce((a, d) => a + d.cmin, 0);
+    $('cd-title').textContent = '날짜별 유산소 시간';
+    $('cd-sub').textContent = sp.label + (list.length ? ' · 모두 ' + fmtDur(tot) + ', ' + list.length + '일' : '');
+    drawChart(host, { type: 'bar', slots: sp.slots, unit: '분', fmt: num, height: 180, xt: sp.xt, seps: sp.seps, aria: sp.label + ' 날짜별 유산소 시간 막대그래프', empty: '이 기간에는 유산소 기록이 없습니다.',
+      pts: list.map((d) => ({ i: sp.at(d.date), v: d.cmin, tip: { title: fmtDate(d.date), value: fmtDur(d.cmin), rows: d.cardio.map((c) => [c.name, fmtMin(c.min)]) } })) });
+    cardioMonthTable(tb, sp.months, ym, true);
   } else {
     const win = monthWindow(ym, 12), running = ymOf(todayStr());
-    const rows = win.filter((mm) => { const a = idx.months.get(mm); return a && a.cmin; });
     $('cd-title').textContent = '월별 유산소 시간';
     $('cd-sub').textContent = fmtYm(win[0]) + ' ~ ' + fmtYm(ym) + (win.includes(running) ? ' · ' + +running.slice(5) + '월은 오늘까지의 합계' : '');
     drawChart(host, { type: 'bar', slots: 12, unit: '분', fmt: num, height: 180, aria: '최근 12개월 월별 유산소 시간 막대그래프', empty: '이 기간에는 유산소 기록이 없습니다.',
       pts: win.map((mm, i) => { const a = idx.months.get(mm); return a && a.cmin ? { i, v: a.cmin, emph: mm === ym, tip: { title: fmtYm(mm), value: fmtDur(a.cmin), rows: [['유산소 한 날', a.cdays + '일']] } } : null; }).filter(Boolean),
       xt: win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym })) });
-    if (!rows.length) return;
-    const body = el('tbody');
-    for (const mm of rows) {
-      const a = idx.months.get(mm), p = idx.months.get(addMonths(mm, -1));
-      body.append(el('tr', { class: mm === ym ? 'on' : null },
-        el('th', { scope: 'row', class: 'nw', text: fmtYm(mm) }), el('td', { class: 'num', text: a.cdays + '일' }), el('td', { class: 'num', text: num(a.cmin) }),
-        el('td', { class: 'num' }, mm === running ? '진행 중' : p && p.cmin ? absDelta(a.cmin, p.cmin, '분', true) : '–')));
-    }
-    tb.append(el('table', { class: 'tbl' },
-      el('caption', { class: 'vh', text: '월별 유산소 시간' }),
-      el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '유산소 한 날' }), el('th', { scope: 'col', class: 'num', text: '시간 (분)' }), el('th', { scope: 'col', class: 'num', text: '전월 대비' }))),
-      body));
+    cardioMonthTable(tb, win, ym, false);
   }
+}
+/* 월별 유산소 표: 12개월은 고른 달 줄을 칠하고, 3개월은 세 달을 더한 줄을 붙인다 */
+function cardioMonthTable(tb, win, ym, three) {
+  const running = ymOf(todayStr()), num = (v) => nf0.format(v);
+  const rows = win.filter((mm) => { const a = idx.months.get(mm); return a && a.cmin; });
+  if (!rows.length) return;
+  const body = el('tbody');
+  for (const mm of rows) {
+    const a = idx.months.get(mm), p = idx.months.get(addMonths(mm, -1));
+    body.append(el('tr', { class: !three && mm === ym ? 'on' : null },
+      el('th', { scope: 'row', class: 'nw', text: fmtYm(mm) }), el('td', { class: 'num', text: a.cdays + '일' }), el('td', { class: 'num', text: num(a.cmin) }),
+      el('td', { class: 'num' }, mm === running ? '진행 중' : p && p.cmin ? absDelta(a.cmin, p.cmin, '분', true) : '–')));
+  }
+  const sum = (k) => rows.reduce((t, mm) => t + idx.months.get(mm)[k], 0);
+  tb.append(el('table', { class: 'tbl' },
+    el('caption', { class: 'vh', text: three ? '3개월 월별 유산소 시간' : '월별 유산소 시간' }),
+    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '유산소 한 날' }), el('th', { scope: 'col', class: 'num', text: '시간 (분)' }), el('th', { scope: 'col', class: 'num', text: '전월 대비' }))),
+    body,
+    three && rows.length > 1 ? el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '3개월 전체' }), el('td', { class: 'num', text: sum('cdays') + '일' }), el('td', { class: 'num', text: num(sum('cmin')) }), el('td'))) : null));
 }
 function renderVolume(ym) {
   const host = $('ch-vol'), tb = clear($('tb-vol'));
@@ -1934,6 +1968,13 @@ function renderVolume(ym) {
       el('thead', null, el('tr', null, el('th', { scope: 'col', text: '날짜 · 종목' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
       groups,
       el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '합계 · ' + m.days + '일' }), el('td', { class: 'num', text: nf0.format(m.sets) }), el('td', { class: 'num', text: fmtVol(m.vol) })))));
+  } else if (stats.mode === '3m') {
+    const sp = threeMonths(ym), list = idx.days.filter((d) => sp.has(d.date) && d.entries.length);
+    $('vol-title').textContent = '날짜별 총중량';
+    $('vol-sub').textContent = sp.label + ' · 그날 한 모든 종목의 중량 × 회수를 더한 값';
+    drawChart(host, { type: 'bar', slots: sp.slots, unit: 'kg', xt: sp.xt, seps: sp.seps, aria: sp.label + ' 날짜별 총중량 막대그래프', empty: '이 기간에는 운동 기록이 없습니다.',
+      pts: list.map((d) => ({ i: sp.at(d.date), v: d.vol, tip: { title: fmtDate(d.date), value: fmtVol(d.vol) + ' kg', rows: d.entries.map((e) => [e.name, fmtVol(e.vol) + ' kg']) } })) });
+    volMonthTable(tb, sp.months, ym, true);
   } else {
     const win = monthWindow(ym, 12);
     $('vol-title').textContent = '월별 총중량';
@@ -1942,21 +1983,27 @@ function renderVolume(ym) {
     drawChart(host, { type: 'bar', slots: 12, unit: 'kg', aria: '최근 12개월 월별 총중량 막대그래프', empty: '이 기간에는 운동 기록이 없습니다.',
       pts: win.map((mm, i) => { const a = idx.months.get(mm); return a && a.days ? { i, v: a.vol, emph: mm === ym, tip: { title: fmtYm(mm), value: fmtVol(a.vol) + ' kg', rows: [['운동한 날', a.days + '일'], ['세트', nf0.format(a.sets) + '세트']] } } : null; }).filter(Boolean),
       xt: win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym })) });
-    const rows = win.filter((mm) => { const a = idx.months.get(mm); return a && a.days; });
-    if (!rows.length) return;
-    const body = el('tbody');
-    for (const mm of rows) {
-      const a = idx.months.get(mm), p = idx.months.get(addMonths(mm, -1));
-      body.append(el('tr', { class: mm === ym ? 'on' : null },
-        el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', title: '이 달로 보기', onclick: () => { stats.ym = mm; renderStats(); } }, fmtYm(mm))),
-        el('td', { class: 'num', text: a.days + '일' }), el('td', { class: 'num', text: nf0.format(a.sets) }), el('td', { class: 'num', text: fmtVol(a.vol) }),
-        el('td', { class: 'num' }, mm === running ? '진행 중' : (p && pctDelta(a.vol, p.vol, true)) || '–')));
-    }
-    tb.append(el('table', { class: 'tbl' },
-      el('caption', { class: 'vh', text: '월별 합계' }),
-      el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '전월 대비' }))),
-      body));
+    volMonthTable(tb, win, ym, false);
   }
+}
+/* 월별 총중량 표: 12개월은 달을 누르면 그 달을 고르고, 3개월은 세 달을 더한 줄을 붙인다 */
+function volMonthTable(tb, win, ym, three) {
+  const running = ymOf(todayStr()), rows = win.filter((mm) => { const a = idx.months.get(mm); return a && a.days; });
+  if (!rows.length) return;
+  const body = el('tbody');
+  for (const mm of rows) {
+    const a = idx.months.get(mm), p = idx.months.get(addMonths(mm, -1));
+    body.append(el('tr', { class: !three && mm === ym ? 'on' : null },
+      el('th', { scope: 'row', class: 'nw' }, three ? fmtYm(mm) : el('button', { type: 'button', class: 'linkbtn', title: '이 달로 보기', onclick: () => { stats.ym = mm; renderStats(); } }, fmtYm(mm))),
+      el('td', { class: 'num', text: a.days + '일' }), el('td', { class: 'num', text: nf0.format(a.sets) }), el('td', { class: 'num', text: fmtVol(a.vol) }),
+      el('td', { class: 'num' }, mm === running ? '진행 중' : (p && pctDelta(a.vol, p.vol, true)) || '–')));
+  }
+  const sum = (k) => rows.reduce((t, mm) => t + idx.months.get(mm)[k], 0);
+  tb.append(el('table', { class: 'tbl' },
+    el('caption', { class: 'vh', text: three ? '3개월 월별 합계' : '월별 합계' }),
+    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '전월 대비' }))),
+    body,
+    three && rows.length > 1 ? el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '3개월 전체' }), el('td', { class: 'num', text: sum('days') + '일' }), el('td', { class: 'num', text: nf0.format(sum('sets')) }), el('td', { class: 'num', text: fmtVol(round2(sum('vol'))) }), el('td'))) : null));
 }
 function renderExTable(ym, cur, cmp) {
   const tb = clear($('tb-ex'));
@@ -1997,7 +2044,7 @@ function renderExDetail(ym) {
     const xt = [1, 5, 10, 15, 20, 25, n >= 30 ? 30 : n].map((d) => ({ i: d - 1, text: String(d) }));
     $('ch-top-cap').textContent = '최고 중량 (kg) · ' + fmtYm(ym) + ' 날짜별';
     $('ch-exvol-cap').textContent = '총중량 (kg) · ' + fmtYm(ym) + ' 날짜별';
-    const tipOf = (s) => ({ title: fmtDate(s.date), rows: [['세트', s.sets.map(setText).join(' · ')]] });
+    const tipOf = (s) => ({ title: fmtDate(s.date), rows: [['세트', s.sets.map(setText).join(' · '), 'long']] });
     drawChart($('ch-top'), { type: 'line', slots: n, unit: 'kg', fmt: fmtKg, xt, aria: name + ' 날짜별 최고 중량 꺾은선그래프', empty: '이 달에는 이 종목 기록이 없습니다.',
       pts: ses.map((s) => ({ i: +s.date.slice(8) - 1, v: s.top, tip: Object.assign(tipOf(s), { value: fmtKg(s.top) + ' kg' }) })) });
     drawChart($('ch-exvol'), { type: 'bar', slots: n, unit: 'kg', xt, aria: name + ' 날짜별 총중량 막대그래프', empty: '이 달에는 이 종목 기록이 없습니다.',
@@ -2011,6 +2058,16 @@ function renderExDetail(ym) {
       el('caption', { class: 'vh', text: name + ' ' + fmtYm(ym) + ' 날짜별 기록' }),
       el('thead', null, el('tr', null, el('th', { scope: 'col', text: '날짜 · 세트 (중량×회수)' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
       body));
+  } else if (stats.mode === '3m') {
+    const sp = threeMonths(ym), ses = list.filter((s) => sp.has(s.date));
+    $('ch-top-cap').textContent = '최고 중량 (kg) · ' + sp.label + ' 날짜별';
+    $('ch-exvol-cap').textContent = '총중량 (kg) · ' + sp.label + ' 날짜별';
+    const tipOf = (s) => ({ title: fmtDate(s.date), rows: [['세트', s.sets.map(setText).join(' · '), 'long']] });
+    drawChart($('ch-top'), { type: 'line', slots: sp.slots, unit: 'kg', fmt: fmtKg, xt: sp.xt, seps: sp.seps, aria: name + ' ' + sp.label + ' 날짜별 최고 중량 꺾은선그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
+      pts: ses.map((s) => ({ i: sp.at(s.date), v: s.top, tip: Object.assign(tipOf(s), { value: fmtKg(s.top) + ' kg' }) })) });
+    drawChart($('ch-exvol'), { type: 'bar', slots: sp.slots, unit: 'kg', xt: sp.xt, seps: sp.seps, aria: name + ' ' + sp.label + ' 날짜별 총중량 막대그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
+      pts: ses.map((s) => ({ i: sp.at(s.date), v: s.vol, tip: Object.assign(tipOf(s), { value: fmtVol(s.vol) + ' kg' }) })) });
+    exMonthTable(tb, sp.months.map((mm) => { const a = idx.months.get(mm), x = a ? a.ex.get(name) : null; return x ? { mm, x } : null; }).filter(Boolean), ym, name, true);
   } else {
     const win = monthWindow(ym, 12);
     const xt = win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym }));
@@ -2022,20 +2079,26 @@ function renderExDetail(ym) {
       pts: rows.map((r) => ({ i: r.i, v: r.x.top, tip: Object.assign(tipOf(r), { value: fmtKg(r.x.top) + ' kg' }) })) });
     drawChart($('ch-exvol'), { type: 'bar', slots: 12, unit: 'kg', xt, aria: name + ' 월별 총중량 막대그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
       pts: rows.map((r) => ({ i: r.i, v: r.x.vol, emph: r.mm === ym, tip: Object.assign(tipOf(r), { value: fmtVol(r.x.vol) + ' kg' }) })) });
-    if (!rows.length) return;
-    const body = el('tbody');
-    rows.forEach((r) => {
-      const pm2 = idx.months.get(addMonths(r.mm, -1)), p = pm2 ? pm2.ex.get(name) || null : null;
-      body.append(el('tr', { class: r.mm === ym ? 'on' : null },
-        el('th', { scope: 'row', class: 'nw', text: fmtYm(r.mm) }), el('td', { class: 'num', text: r.x.days + '일' }),
-        el('td', { class: 'num' }, fmtKg(r.x.top), p ? el('span', { class: 'cell-delta' }, absDelta(r.x.top, p.top, ' kg', true)) : null),
-        el('td', { class: 'num' }, fmtVol(r.x.vol), r.mm === ymOf(todayStr()) ? el('span', { class: 'cell-delta', text: '진행 중' }) : p ? el('span', { class: 'cell-delta' }, pctDelta(r.x.vol, p.vol, true)) : null)));
-    });
-    tb.append(el('table', { class: 'tbl' },
-      el('caption', { class: 'vh', text: name + ' 월별 기록' }),
-      el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
-      body));
+    exMonthTable(tb, rows, ym, name, false);
   }
+}
+/* 종목의 월별 표 (rows: [{ mm, x }]): 12개월은 고른 달 줄을 칠하고, 3개월은 세 달을 묶은 줄을 붙인다 */
+function exMonthTable(tb, rows, ym, name, three) {
+  if (!rows.length) return;
+  const running = ymOf(todayStr()), body = el('tbody');
+  rows.forEach((r) => {
+    const pm2 = idx.months.get(addMonths(r.mm, -1)), p = pm2 ? pm2.ex.get(name) || null : null;
+    body.append(el('tr', { class: !three && r.mm === ym ? 'on' : null },
+      el('th', { scope: 'row', class: 'nw', text: fmtYm(r.mm) }), el('td', { class: 'num', text: r.x.days + '일' }),
+      el('td', { class: 'num' }, fmtKg(r.x.top), p ? el('span', { class: 'cell-delta' }, absDelta(r.x.top, p.top, ' kg', true)) : null),
+      el('td', { class: 'num' }, fmtVol(r.x.vol), r.mm === running ? el('span', { class: 'cell-delta', text: '진행 중' }) : p ? el('span', { class: 'cell-delta' }, pctDelta(r.x.vol, p.vol, true)) : null)));
+  });
+  tb.append(el('table', { class: 'tbl' },
+    el('caption', { class: 'vh', text: name + (three ? ' 3개월 월별 기록' : ' 월별 기록') }),
+    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
+    body,
+    three && rows.length > 1 ? el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '3개월 전체' }), el('td', { class: 'num', text: rows.reduce((t, r) => t + r.x.days, 0) + '일' }),
+      el('td', { class: 'num', text: fmtKg(Math.max(...rows.map((r) => r.x.top))) }), el('td', { class: 'num', text: fmtVol(round2(rows.reduce((t, r) => t + r.x.vol, 0))) }))) : null));
 }
 function renameExercise(from, raw) {
   const to = cleanName(raw);
@@ -2656,7 +2719,12 @@ function bind() {
 
   $('st-prev').addEventListener('click', () => { stats.ym = addMonths(stats.ym, -1); renderStats(); });
   $('st-next').addEventListener('click', () => { stats.ym = addMonths(stats.ym, 1); renderStats(); });
-  $('st-mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.mode) { stats.mode = b.dataset.mode; hideTip(); renderStats(); } });
+  $('st-mode').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !ST_MODES.includes(b.dataset.mode)) return;
+    stats.mode = prefs.stMode = b.dataset.mode; savePrefs();   // 고른 기간은 다음에 열 때도 그대로
+    hideTip(); renderStats();
+  });
   $('st-ex').addEventListener('change', (e) => { stats.ex = e.target.value; $('ex-rename').hidden = true; renderStats(); });
   $('ex-rename-open').addEventListener('click', () => { const f = $('ex-rename'); f.hidden = !f.hidden; if (!f.hidden) { $('ex-rename-input').value = stats.ex || ''; $('ex-rename-input').focus(); } });
   $('ex-rename-cancel').addEventListener('click', () => { $('ex-rename').hidden = true; });
@@ -2706,6 +2774,7 @@ function start(hot) {
   if (p && typeof p === 'object') {
     if (p.count >= 1 && p.count <= 20) prefs.count = Math.floor(p.count);
     for (const k of ['unsaved', 'firstUnsaved', 'backupAt', 'seenNote']) if (isFinite(p[k]) && p[k] > 0) prefs[k] = +p[k];
+    if (ST_MODES.includes(p.stMode)) stats.mode = prefs.stMode = p.stMode;
   }
   if (!DEVICE) { const lastUid = LS.get(K.uid, null); if (typeof lastUid === 'string' && lastUid) loadLocal(lastUid); }
   buildIndex();
@@ -2717,7 +2786,7 @@ function start(hot) {
     draft.rows = d.rows.slice(0, 20).map((x) => ({ kg: String((x && x.kg) == null ? '' : x.kg).slice(0, 7), reps: String((x && x.reps) == null ? '' : x.reps).slice(0, 3) }));
     draft.dirty = !!d.dirty; draft.local = !!d.dirty || !!d.local;
   }
-  if (hot.stats && /^\d{4}-\d{2}$/.test(hot.stats.ym)) { stats.ym = hot.stats.ym; stats.mode = hot.stats.mode === 'month' ? 'month' : 'day'; stats.ex = typeof hot.stats.ex === 'string' ? hot.stats.ex : null; }
+  if (hot.stats && /^\d{4}-\d{2}$/.test(hot.stats.ym)) { stats.ym = hot.stats.ym; stats.mode = ST_MODES.includes(hot.stats.mode) ? hot.stats.mode : 'day'; stats.ex = typeof hot.stats.ex === 'string' ? hot.stats.ex : null; }
   if (hot.body && parseYmd(hot.body.date)) { bform.date = hot.body.date; for (const [k] of BF) bform[k] = String(hot.body[k] == null ? '' : hot.body[k]).slice(0, 6); bform.local = !!hot.body.local; if (['3m', '6m', '1y', 'all'].includes(hot.body.range)) bview.range = hot.body.range; }
   bind();
   renderLog();
