@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>운동관리_v1.2</title>
+<title>운동관리_v1.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -140,7 +140,7 @@ main>section{display:grid;gap:14px}
 .combo-x{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;background:transparent;color:var(--ink-3);font-size:22px;line-height:1;border-radius:6px}
 .combo-x:hover{background:var(--surface-2)}
 .exlist{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;max-height:264px;overflow:auto;background:var(--surface);border:1px solid var(--field-line);border-radius:6px;box-shadow:0 8px 24px rgba(10,20,40,.18);padding:4px}
-.exlist li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:10px;border-radius:4px;cursor:pointer}
+.exlist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;padding:10px;border-radius:4px;cursor:pointer}
 .exlist li[aria-selected="true"]{background:var(--accent-soft)}
 .exlist .li-name{font-weight:600;min-width:0;overflow-wrap:anywhere}
 .exlist .li-sub{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
@@ -152,11 +152,15 @@ main>section{display:grid;gap:14px}
 
 /* 세트 입력 */
 #entry-body{display:grid;gap:14px;margin-top:14px}
-.prev{background:var(--surface-2);border-left:3px solid var(--series);border-radius:0 6px 6px 0;padding:10px 12px;display:grid;gap:4px}
+/* 직전 기록 · 최고 기록: 넓으면 나란히, 좁으면 위아래로 */
+.prevs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px}
+.prev{background:var(--surface-2);border-left:3px solid var(--series);border-radius:0 6px 6px 0;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.prev.best{border-left-color:var(--good)}
 .prev-head{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:13.5px}
 .prev-head span{color:var(--ink-2)}
+.prev-head .prev-tag{font-size:12px;font-weight:700;color:var(--good);border:1px solid currentColor;border-radius:99px;padding:0 8px}
 .prev-sets{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.5}
-.prev-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2)}
+.prev-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);margin-top:auto}
 .prev-none{font-size:13.5px;color:var(--ink-2)}
 .countrow{display:flex;align-items:center;gap:12px}
 .stepper{display:inline-flex;border:1px solid var(--field-line);border-radius:6px;overflow:hidden;background:var(--surface)}
@@ -171,7 +175,8 @@ main>section{display:grid;gap:14px}
 .field input{flex:1;min-width:0;width:100%;height:100%;border:0;background:transparent;padding:0 2px 0 8px;font-size:17px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;outline:none;color:var(--ink)}
 .field .unit{flex:none;padding:0 8px 0 3px;font-size:12px;color:var(--ink-3)}
 .field.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
-.set-prev{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-height:18px;text-align:right}
+.set-prev{display:grid;font-size:12px;line-height:18px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-height:18px;text-align:right}
+.set-prev .pv-best{color:var(--good)}
 .foot{border-top:1px solid var(--rule);padding-top:12px;display:grid;gap:10px}
 .foot-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .foot-label{font-size:13px;font-weight:600;color:var(--ink-2)}
@@ -383,7 +388,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
 
 <header class="top">
   <div class="top-in">
-    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.2</span></h1>
+    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.3</span></h1>
     <nav class="tabs" id="tabs" aria-label="화면 이동">
       <a href="#log" data-tab="log" aria-current="page">기록</a>
       <a href="#stats" data-tab="stats">통계</a>
@@ -479,7 +484,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <p class="hint" id="entry-hint"></p>
 
         <div id="entry-body" hidden>
-          <div class="prev" id="prev"></div>
+          <div class="prevs" id="prev"></div>
           <div class="countrow">
             <label for="set-count">세트 수</label>
             <div class="stepper">
@@ -494,6 +499,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
               <span class="foot-label">이 종목 총중량</span>
               <span class="foot-num"><span id="en-vol">0</span> <small>kg</small></span>
               <span class="foot-meta" id="en-meta"></span>
+              <span class="chip-pr" id="en-best" hidden></span>
               <span class="chip-pr" id="en-pr" hidden></span>
             </div>
             <p class="state" id="en-state" role="status"></p>
@@ -1267,7 +1273,7 @@ function buildIndex() {
   }
   // 최근에 한 날이 앞, 같은 날 안에서는 한 순서대로
   const recent = (ord) => (a, b) => (a.last !== b.last ? (a.last < b.last ? 1 : -1) : ord.get(a.name) - ord.get(b.name));
-  const exList = [...byEx.keys()].map((name) => { const list = byEx.get(name); return { name, last: list[list.length - 1].date, top: Math.max(...list.map((s) => s.top)), count: list.length }; }).sort(recent(order));
+  const exList = [...byEx.keys()].map((name) => { const list = byEx.get(name); return { name, last: list[list.length - 1].date, top: Math.max(...list.map((s) => s.top)), best: bestOf(list), count: list.length }; }).sort(recent(order));
   const cardioList = [...byCardio.keys()].map((name) => { const list = byCardio.get(name); return { name, last: list[list.length - 1].date }; }).sort(recent(corder));
   const body = [], bodyMap = new Map();
   for (const key of bodyKeys) {
@@ -1292,6 +1298,16 @@ function bestBefore(name, date) {
   for (const s of list) { if (s.date >= date) break; if (best == null || s.top > best) best = s.top; }
   return best;
 }
+/* 최고 기록: 한 세트 최대 중량이 아니라 그날 이 종목 전 세트 총중량(중량×회수 합)이 가장 많은 날.
+   총중량이 같으면 회수가 많은 날(맨몸 운동은 총중량이 0이라 회수로 가린다), 그것도 같으면 최근 날. before 가 있으면 그 날짜 앞에서만 찾는다 */
+const beats = (a, b) => a.vol > b.vol || (a.vol === b.vol && a.reps > b.reps);
+function bestOf(list, before) {
+  let best = null;
+  for (const s of list) { if (before && s.date >= before) break; if (!best || !beats(best, s)) best = s; }
+  return best;
+}
+function bestSession(name, date) { const list = idx.byEx.get(name); return list ? bestOf(list, date) : null; }
+const recAmount = (s) => (s.vol > 0 ? fmtVol(s.vol) + ' kg' : nf0.format(s.reps) + '회');
 function rebuild() {
   buildIndex();
   syncDraftFromSaved();
@@ -1456,7 +1472,7 @@ function renderChips() {
   if (draft.name) { hint.hidden = true; return; }
   hint.hidden = false;
   hint.textContent = idx.exList.length
-    ? '종목을 고르면 직전 기록과 세트 입력 칸이 나옵니다. 목록에 없는 종목은 이름을 입력하면 바로 추가됩니다.'
+    ? '종목을 고르면 직전 기록·최고 기록과 세트 입력 칸이 나옵니다. 목록에 없는 종목은 이름을 입력하면 바로 추가됩니다.'
     : (!store.hasData && store.phase === 'connecting' ? '기록을 불러오는 중입니다.' : '종목 이름을 직접 입력해 시작하세요. 한 번 저장한 종목은 다음부터 여기에 버튼으로 나옵니다.');
 }
 function renderEntry() {
@@ -1493,30 +1509,43 @@ function markRow(i) {
 }
 function renderPrevCaptions() {
   const prev = draft.name ? prevSession(draft.name, view.date) : null;
+  const best = prev ? bestSession(draft.name, view.date) : null;
   draft.rows.forEach((_, i) => {
     const n = $('pv-' + i); if (!n) return;
-    const s = prev && prev.sets[i];
-    n.textContent = s ? '직전 ' + setText(s) : prev ? '직전 –' : '';
+    clear(n);
+    if (!prev) return;
+    const a = prev.sets[i], b = best && best.sets[i];
+    n.append(el('span', { text: '직전 ' + (a ? setText(a) : '–') }), el('span', { class: 'pv-best', text: '최고 ' + (b ? setText(b) : '–') }));
   });
+}
+/* 직전 기록이나 최고 기록 한 칸: 날짜, 세트, 총중량, 채우기 버튼 */
+function recCard(kind, s, isBest) {
+  const sameYear = s.date.slice(0, 4) === view.date.slice(0, 4), label = kind === 'best' ? '최고 기록' : '직전 기록';
+  const nSets = s.sets.length + '세트 ' + nf0.format(s.reps) + '회';
+  return el('div', { class: 'prev' + (kind === 'best' ? ' best' : '') },
+    el('div', { class: 'prev-head' }, el('strong', { text: label }), isBest ? el('span', { class: 'prev-tag', text: '최고 기록' }) : null,
+      el('span', { text: fmtDate(s.date, { year: !sameYear }) + ' · ' + dayDiff(view.date, s.date) + '일 전' })),
+    el('p', { class: 'prev-sets' }, setSpans(s.sets)),
+    el('div', { class: 'prev-foot' }, el('span', { text: (s.vol > 0 ? '총중량 ' + fmtVol(s.vol) + ' kg' : '맨몸') + ' · ' + nSets }),
+      el('button', { type: 'button', class: 'btn small', onclick: () => fillFrom(kind) }, label + '으로 채우기')));
 }
 function renderPrev() {
   if (!draft.name) return;
   const box = clear($('prev')), prev = prevSession(draft.name, view.date);
   if (!prev) {
-    box.append(el('p', { class: 'prev-none', text: !store.hasData && store.phase === 'connecting' ? '직전 기록을 불러오는 중입니다.' : '이 날짜보다 앞선 기록이 없는 종목입니다. 저장하면 다음부터 직전 기록이 여기에 나옵니다.' }));
+    box.append(el('div', { class: 'prev' }, el('p', { class: 'prev-none', text: !store.hasData && store.phase === 'connecting' ? '직전 기록을 불러오는 중입니다.' : '이 날짜보다 앞선 기록이 없는 종목입니다. 저장하면 다음부터 직전 기록과 최고 기록이 여기에 나옵니다.' })));
   } else {
-    box.append(
-      el('div', { class: 'prev-head' }, el('strong', { text: '직전 기록' }), el('span', { text: fmtDate(prev.date, { year: prev.date.slice(0, 4) !== view.date.slice(0, 4) }) + ' · ' + dayDiff(view.date, prev.date) + '일 전' })),
-      el('p', { class: 'prev-sets' }, setSpans(prev.sets)),
-      el('div', { class: 'prev-foot' }, el('span', { text: '총중량 ' + fmtVol(prev.vol) + ' kg · 최고 ' + fmtKg(prev.top) + ' kg' }),
-        el('button', { type: 'button', class: 'btn small', onclick: fillFromPrev }, '직전 기록으로 채우기')));
+    const best = bestSession(draft.name, view.date);
+    // 직전에 한 날이 최고 기록이면 한 칸으로 보여 준다
+    if (!best || best.date === prev.date) box.append(recCard('prev', prev, !!best));
+    else box.append(recCard('prev', prev, false), recCard('best', best, false));
   }
   renderPrevCaptions();
 }
-function fillFromPrev() {
-  const prev = prevSession(draft.name, view.date); if (!prev) return;
+function fillFrom(kind) {
+  const src = kind === 'best' ? bestSession(draft.name, view.date) : prevSession(draft.name, view.date); if (!src) return;
   clearTimeout(autoTimer);
-  draft.rows = rowsFrom(prev.sets); draft.dirty = false; draft.local = true;
+  draft.rows = rowsFrom(src.sets); draft.dirty = false; draft.local = true;
   $('set-count').value = String(draft.rows.length);
   renderSets(); refreshEntryFoot(); saveDraftSoon();
 }
@@ -1538,7 +1567,10 @@ function refreshEntryFoot() {
   let vol = 0, reps = 0, top = 0;
   for (const s of st.sets) { vol += s.kg * s.reps; reps += s.reps; if (s.kg > top) top = s.kg; }
   $('en-vol').textContent = fmtVol(round2(vol));
-  $('en-meta').textContent = st.sets.length ? st.sets.length + '세트 · ' + nf0.format(reps) + '회 · 최고 ' + fmtKg(top) + ' kg' : '';
+  $('en-meta').textContent = st.sets.length ? st.sets.length + '세트 · ' + nf0.format(reps) + '회 · 최고 중량 ' + fmtKg(top) + ' kg' : '';
+  // 이 날짜 앞의 최고 기록(총중량이 가장 많은 날)을 넘으면 알린다
+  const rec = bestSession(draft.name, view.date), cur = { vol: round2(vol), reps }, rb = $('en-best');
+  if (st.sets.length && rec && beats(cur, rec)) { rb.hidden = false; rb.textContent = '최고 기록 갱신 +' + (cur.vol > rec.vol ? fmtVol(round2(cur.vol - rec.vol)) + ' kg' : nf0.format(cur.reps - rec.reps) + '회'); } else rb.hidden = true;
   const best = bestBefore(draft.name, view.date), pr = $('en-pr');
   if (st.sets.length && best != null && top > best) { pr.hidden = false; pr.textContent = '최고 중량 갱신 +' + fmtKg(round2(top - best)) + ' kg'; } else pr.hidden = true;
   const saved = findEntry(view.date, draft.name);
@@ -1654,7 +1686,7 @@ function deleteCardio(date, name) {
 const combo = { open: false, items: [], active: -1 };
 function listItems(q) {
   const nq = normName(q), items = [];
-  for (const e of idx.exList) if (!nq || normName(e.name).includes(nq)) items.push({ name: e.name, sub: '최근 ' + fmtDate(e.last, { wd: 'none' }) + ' · 최고 ' + fmtKg(e.top) + ' kg' });
+  for (const e of idx.exList) if (!nq || normName(e.name).includes(nq)) items.push({ name: e.name, sub: '최근 ' + fmtDate(e.last, { wd: 'none' }) + ' · 최고 기록 ' + recAmount(e.best) });
   if (nq && !idx.exList.some((e) => normName(e.name) === nq)) items.push({ name: cleanName(q), isNew: true });
   return items;
 }
@@ -2036,7 +2068,7 @@ function renderExDetail(ym) {
   fact(fmtYm(ym) + ' 최고 중량', cx ? fmtKg(cx.top) + ' kg' : '기록 없음');
   fact('전월 대비', cx && px ? absDelta(cx.top, px.top, ' kg', true) : '–', cx && px ? el('small', { text: '전월 최고 ' + fmtKg(px.top) + ' kg' }) : null);
   fact('첫 기록 대비', cx && first ? absDelta(cx.top, first.top, ' kg', true) : '–', first ? el('small', { text: fmtDate(first.date, { year: true, wd: 'none' }) + ' ' + fmtKg(first.top) + ' kg' }) : null);
-  fact('지금까지 운동한 날', list.length + '일', list.length ? el('small', { text: '역대 최고 ' + fmtKg(Math.max(...list.map((s) => s.top))) + ' kg' }) : null);
+  fact('지금까지 운동한 날', list.length + '일', list.length ? el('small', { text: '역대 최고 중량 ' + fmtKg(Math.max(...list.map((s) => s.top))) + ' kg' }) : null);
 
   const tb = clear($('tb-ses'));
   if (stats.mode === 'day') {
