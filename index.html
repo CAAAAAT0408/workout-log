@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>운동관리_v1.3</title>
+<title>운동관리_v1.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -149,6 +149,22 @@ main>section{display:grid;gap:14px}
 .chip{min-height:40px;padding:6px 12px;border-radius:6px;border:1px solid var(--field-line);background:var(--surface);color:var(--ink);font-size:14.5px;font-weight:600;text-align:left}
 .chip:hover{background:var(--surface-2)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+/* 부위 고르기 */
+.partbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.partbar .pb-lab{font-size:13px;font-weight:600;color:var(--ink-2);margin-right:2px}
+.pchip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--field-line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600}
+.pchip small{font-weight:500;color:var(--ink-3);margin-left:3px;font-variant-numeric:tabular-nums}
+.pchip:hover{background:var(--surface-2)}
+.pchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.pchip[aria-pressed="true"] small{color:inherit;opacity:.75}
+.ptag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.partrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.partrow label,.head-tools label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.minisel{height:38px;border:1px solid var(--field-line);border-radius:6px;background:var(--surface);color:var(--ink);padding:0 6px;font-size:15px}
+.partrow .pr-note{font-size:12.5px;color:var(--ink-3)}
+.head-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px}
+.sharebar{display:inline-block;height:8px;border-radius:2px;background:var(--series);vertical-align:middle;margin-right:6px}
+.filters .partbar{flex-basis:100%;margin-top:0}
 
 /* 세트 입력 */
 #entry-body{display:grid;gap:14px;margin-top:14px}
@@ -388,7 +404,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
 
 <header class="top">
   <div class="top-in">
-    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.3</span></h1>
+    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.4</span></h1>
     <nav class="tabs" id="tabs" aria-label="화면 이동">
       <a href="#log" data-tab="log" aria-current="page">기록</a>
       <a href="#stats" data-tab="stats">통계</a>
@@ -472,6 +488,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
       <div class="stack">
       <div class="card" id="entry-card">
         <h3>종목 기록</h3>
+        <div class="partbar" id="ex-parts" role="group" aria-label="부위로 종목 고르기"></div>
         <form class="picker" id="ex-form" autocomplete="off" novalidate>
           <label for="ex-input">종목</label>
           <div class="combo">
@@ -484,6 +501,11 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <p class="hint" id="entry-hint"></p>
 
         <div id="entry-body" hidden>
+          <div class="partrow">
+            <label for="en-part">부위</label>
+            <select id="en-part" class="minisel"></select>
+            <span class="pr-note" id="en-part-note"></span>
+          </div>
           <div class="prevs" id="prev"></div>
           <div class="countrow">
             <label for="set-count">세트 수</label>
@@ -549,8 +571,14 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <label for="st-ex">종목</label>
         <select id="st-ex"></select>
       </div>
+      <div class="partbar" id="st-part" role="group" aria-label="부위로 걸러 보기"></div>
     </div>
     <div class="tiles" id="st-tiles"></div>
+    <div class="card" id="part-card">
+      <div class="card-head"><h3 id="pt-title">부위별 총중량</h3><p class="sub" id="pt-sub"></p></div>
+      <div class="chart" id="ch-part"></div>
+      <div class="tablewrap" id="tb-part"></div>
+    </div>
     <div class="pair">
       <div class="card">
         <div class="card-head"><h3 id="vol-title">날짜별 총중량</h3><p class="sub" id="vol-sub"></p></div>
@@ -558,14 +586,18 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <div class="tablewrap" id="tb-vol"></div>
       </div>
       <div class="card">
-        <div class="card-head"><h3>종목별 변화</h3><p class="sub" id="ex-table-sub"></p></div>
+        <div class="card-head"><h3 id="ex-table-title">종목별 변화</h3><p class="sub" id="ex-table-sub"></p></div>
         <div class="tablewrap" id="tb-ex" style="margin-top:0"></div>
       </div>
     </div>
     <div class="card" id="ex-card">
       <div class="card-head row">
         <h3 id="ex-title"></h3>
-        <button type="button" class="btn quiet small" id="ex-rename-open">이름 바꾸기</button>
+        <div class="head-tools">
+          <label for="ex-part">부위</label>
+          <select id="ex-part" class="minisel"></select>
+          <button type="button" class="btn quiet small" id="ex-rename-open">이름 바꾸기</button>
+        </div>
       </div>
       <form class="rename" id="ex-rename" autocomplete="off" novalidate hidden>
         <label for="ex-rename-input">새 종목 이름</label>
@@ -786,7 +818,8 @@ function armable(btn, label, fn, again) {
 /* ───────────── 저장소 ─────────────
    기록은 월 단위 문서로 둔다. Claude 안에서는 계정별 개인 공간(data/users/<내 id>/log/months/<YYYY-MM>),
    일반 웹사이트에서는 같은 모양의 문서를 사람마다 한 묶음으로 잠가 이 브라우저(localStorage)에 둔다.
-   { ym, days: { dDD: { t, entries: [{ name, sets: [{ kg, reps }] }], cardio: [{ name, min }] } }, body: { dDD: { t, weight, muscle, fat } } } */
+   { ym, days: { dDD: { t, entries: [{ name, part?, sets: [{ kg, reps }] }], cardio: [{ name, min }] } }, body: { dDD: { t, weight, muscle, fat } } }
+   part(부위)는 v1.4부터 적는다. 없는 옛 기록은 종목 이름을 보고 부위를 짐작한다(autoPart). */
 const store = {
   phase: 'connecting', uid: null, col: null, downloads: null, dlKnown: false,
   remote: {}, pending: {}, recent: {}, seq: 0, hasData: false, definitive: false, stale: false,
@@ -801,6 +834,7 @@ function normDay(v) {
   for (const e of Array.isArray(v.entries) ? v.entries : []) {
     if (!e || typeof e.name !== 'string' || !Array.isArray(e.sets)) continue;
     const name = cleanName(e.name); if (!name) continue;
+    const part = PARTS.includes(e.part) ? e.part : null;
     const sets = [];
     for (const s of e.sets) {
       if (!s) continue;
@@ -810,7 +844,8 @@ function normDay(v) {
     }
     if (!sets.length) continue;
     const had = byName.get(name);
-    if (had) had.sets.push(...sets); else { const x = { name, sets }; byName.set(name, x); entries.push(x); }
+    if (had) { had.sets.push(...sets); if (!had.part && part) had.part = part; }
+    else { const x = part ? { name, part, sets } : { name, sets }; byName.set(name, x); entries.push(x); }
   }
   const cBy = new Map(), cardio = [];
   for (const c of Array.isArray(v.cardio) ? v.cardio : []) {
@@ -870,7 +905,7 @@ function dayCopy(date) {
   const cur = dayOf(date);
   return {
     t: Date.now(),
-    entries: cur ? cur.entries.map((e) => ({ name: e.name, sets: e.sets.map((s) => ({ kg: s.kg, reps: s.reps })) })) : [],
+    entries: cur ? cur.entries.map((e) => Object.assign({ name: e.name }, e.part ? { part: e.part } : null, { sets: e.sets.map((s) => ({ kg: s.kg, reps: s.reps })) })) : [],
     cardio: cur && cur.cardio ? cur.cardio.map((c) => ({ name: c.name, min: c.min })) : [],
   };
 }
@@ -1222,22 +1257,42 @@ function updateSyncChip() {
 }
 
 /* ───────────── 기록에서 뽑아 낸 값 ───────────── */
-let idx = { days: [], dayMap: new Map(), byEx: new Map(), months: new Map(), exList: [], body: [], bodyMap: new Map(), byCardio: new Map(), cardioList: [] };
+let idx = { days: [], dayMap: new Map(), byEx: new Map(), months: new Map(), exList: [], body: [], bodyMap: new Map(), byCardio: new Map(), cardioList: [], raws: [], savedPart: new Map() };
 function buildIndex() {
   const dayKeys = new Set(), bodyKeys = new Set();
   for (const ym in store.remote) { const m = store.remote[ym]; for (const dk in m.days) dayKeys.add(ym + '|' + dk); for (const dk in m.body) bodyKeys.add(ym + '|' + dk); }
   for (const k in store.pending) { const p = store.pending[k]; (p.kind === 'days' ? dayKeys : bodyKeys).add(p.ym + '|' + p.dk); }
-  const days = [];
+  const raws = [];
   for (const key of dayKeys) {
     const ym = key.slice(0, 7), dk = key.slice(8), date = ym + '-' + dk.slice(1);
     const raw = effVal('days', ym, dk);
-    if (!raw || !parseYmd(date)) continue;
+    if (raw && parseYmd(date)) raws.push({ date, raw });
+  }
+  const out = indexDays(raws);
+  const body = [], bodyMap = new Map();
+  for (const key of bodyKeys) {
+    const ym = key.slice(0, 7), dk = key.slice(8), date = ym + '-' + dk.slice(1);
+    const raw = effVal('body', ym, dk);
+    if (!raw || !parseYmd(date) || (raw.weight == null && raw.muscle == null && raw.fat == null)) continue;
+    body.push({ date, weight: raw.weight, muscle: raw.muscle, fat: raw.fat, pct: raw.weight > 0 && raw.fat != null ? round1(raw.fat / raw.weight * 100) : null });
+  }
+  body.sort((a, b) => (a.date < b.date ? -1 : 1));
+  for (const b of body) bodyMap.set(b.date, b);
+  // 종목마다 마지막으로 적어 둔 부위 (적힌 게 없으면 exPart 가 이름으로 짐작)
+  const savedPart = new Map();
+  for (const day of out.days) for (const e of day.entries) if (e.part) savedPart.set(e.name, e.part);
+  idx = Object.assign(out, { body, bodyMap, raws, savedPart });
+}
+/* 날짜별 기록(raws: [{ date, raw }])을 날짜·달·종목별로 묶는다. 통계에서 부위로 거를 때도 이것으로 다시 묶는다 */
+function indexDays(raws) {
+  const days = [];
+  for (const { date, raw } of raws) {
     const cardio = raw.cardio || [];
     if (!raw.entries.length && !cardio.length) continue;
     const entries = raw.entries.map((e) => {
       let vol = 0, top = 0, reps = 0;
       for (const s of e.sets) { vol += s.kg * s.reps; reps += s.reps; if (s.kg > top) top = s.kg; }
-      return { name: e.name, sets: e.sets, vol: round2(vol), top, reps };
+      return { name: e.name, part: e.part || null, sets: e.sets, vol: round2(vol), top, reps };
     });
     days.push({ date, entries, cardio, vol: round2(entries.reduce((a, e) => a + e.vol, 0)), sets: entries.reduce((a, e) => a + e.sets.length, 0), reps: entries.reduce((a, e) => a + e.reps, 0), cmin: cardio.reduce((a, c) => a + c.min, 0) });
   }
@@ -1275,16 +1330,12 @@ function buildIndex() {
   const recent = (ord) => (a, b) => (a.last !== b.last ? (a.last < b.last ? 1 : -1) : ord.get(a.name) - ord.get(b.name));
   const exList = [...byEx.keys()].map((name) => { const list = byEx.get(name); return { name, last: list[list.length - 1].date, top: Math.max(...list.map((s) => s.top)), best: bestOf(list), count: list.length }; }).sort(recent(order));
   const cardioList = [...byCardio.keys()].map((name) => { const list = byCardio.get(name); return { name, last: list[list.length - 1].date }; }).sort(recent(corder));
-  const body = [], bodyMap = new Map();
-  for (const key of bodyKeys) {
-    const ym = key.slice(0, 7), dk = key.slice(8), date = ym + '-' + dk.slice(1);
-    const raw = effVal('body', ym, dk);
-    if (!raw || !parseYmd(date) || (raw.weight == null && raw.muscle == null && raw.fat == null)) continue;
-    body.push({ date, weight: raw.weight, muscle: raw.muscle, fat: raw.fat, pct: raw.weight > 0 && raw.fat != null ? round1(raw.fat / raw.weight * 100) : null });
-  }
-  body.sort((a, b) => (a.date < b.date ? -1 : 1));
-  for (const b of body) bodyMap.set(b.date, b);
-  idx = { days, dayMap, byEx, months, exList, body, bodyMap, byCardio, cardioList };
+  return { days, dayMap, byEx, months, exList, byCardio, cardioList };
+}
+/* 한 부위 종목만 남긴 묶음(유산소는 뺀다): 통계 화면에서 부위를 고르면 이것으로 그린다 */
+function partIndex(part) {
+  const raws = idx.raws.map(({ date, raw }) => ({ date, raw: { entries: raw.entries.filter((e) => exPart(e.name) === part), cardio: [] } }));
+  return Object.assign(indexDays(raws), { body: idx.body, bodyMap: idx.bodyMap, raws, savedPart: idx.savedPart });
 }
 function findEntry(date, name) { const d = idx.dayMap.get(date); return d ? d.entries.find((e) => e.name === name) || null : null; }
 function prevSession(name, date) {
@@ -1307,6 +1358,60 @@ function bestOf(list, before) {
   return best;
 }
 function bestSession(name, date) { const list = idx.byEx.get(name); return list ? bestOf(list, date) : null; }
+/* ───────────── 부위 ─────────────
+   종목마다 부위 하나. 기록에 적힌 부위(그 종목의 가장 최근 것)가 먼저이고, 없으면 새 종목에 고른 부위, 그것도 없으면 이름으로 짐작한다.
+   짐작 규칙은 이름의 띄어쓰기를 지우고 소문자로 바꾼 뒤 위에서부터 처음 맞는 것 (레그컬 → 다리, 업라이트 로우 → 어깨처럼 겹치는 말을 먼저 가린다) */
+const PARTS = ['가슴', '등', '어깨', '팔', '다리', '복근', '기타'];
+const PART_RULES = [
+  ['복근', /레그레이즈|니레이즈|니업|크런치|싯업|윗몸|플랭크|복근|코어|롤아웃|트위스트|브이업|v업|토투바|드래곤플래그|crunch|situp|plank|legraise|kneeraise|rollout|twist|^abs?$|abwheel|abroll/],
+  ['다리', /레그|스쿼트|런지|루마니안|스티프|rdl|힙|둔근|글루트|카프|종아리|싸이|어덕|어브덕|애덕|애브덕|브릿지|스텝업|불가리안|하체|허벅지|햄스트링|대퇴|박스점프|squat|lunge|leg|calf|glute|hip|adduct|abduct|hamstring|quad|thigh|bridge|stepup/],
+  ['어깨', /업라이트|리어|리버스플라이|리버스펙덱|페이스풀|upright|rear|reversefly|facepull/],
+  ['등', /데드|풀업|풀다운|턱걸이|친업|랫풀|(^|[^플])랫|로우|백익스텐션|하이퍼|굿모닝|슈러그|승모|풀오버|광배|deadlift|pullup|pulldown|chinup|latpull|^lats?$|row|backextension|hyper|goodmorning|shrug|pullover/],
+  ['팔', /컬|이두|삼두|바이셉|트라이셉|킥백|푸시다운|푸쉬다운|프레스다운|스컬|프리처|전완|리스트|익스텐션|클로즈그립|팔(?!굽)|curl|bicep|tricep|kickback|pushdown|pressdown|skull|preacher|forearm|wrist|extension|closegrip|^arms?$/],
+  ['어깨', /숄더|어깨|밀리터리|오버헤드|ohp|레터럴|사레레|레이즈|아놀드|델트|shoulder|lateral|delt|military|overhead|arnold|raise/],
+  ['가슴', /벤치|체스트|가슴|펙|플라이|딥|푸시업|푸쉬업|팔굽|크로스오버|인클라인|디클라인|프레스|bench|chest|pec|fly|flye|dip|pushup|crossover|incline|decline|press/],
+];
+function autoPart(name) { const n = normName(name); for (const [p, re] of PART_RULES) if (re.test(n)) return p; return '기타'; }
+const partPick = new Map();   // 아직 저장한 적 없는 종목에 고른 부위
+function exPart(name) { return (idx.savedPart && idx.savedPart.get(name)) || partPick.get(name) || autoPart(name); }
+const partGuessed = (name) => !(idx.savedPart && idx.savedPart.get(name)) && !partPick.has(name);
+/* 그날 한 부위들을 정해진 순서로 */
+const partsOfDay = (day) => { const ps = new Set(day.entries.map((e) => exPart(e.name))); return PARTS.filter((p) => ps.has(p)); };
+/* 부위 단추 줄: 고른 부위는 눌림 표시, count 가 있으면 종목 수를 작게 */
+function partButtons(host, list, cur, onPick, label) {
+  clear(host);
+  if (label) host.append(el('span', { class: 'pb-lab', 'aria-hidden': 'true', text: label }));
+  for (const p of list) {
+    host.append(el('button', { type: 'button', class: 'pchip', 'aria-pressed': String(p.key === cur), onclick: () => onPick(p.key) },
+      p.text, p.count != null ? el('small', { text: String(p.count) }) : null));
+  }
+}
+function fillPartSelect(sel, value) {
+  if (!sel.options.length) for (const p of PARTS) sel.append(el('option', { value: p, text: p }));
+  sel.value = value;
+}
+/* 종목의 부위를 바꾼다: 지난 기록이 있으면 그 종목의 모든 날짜 기록에 적어 둔다 */
+function setExPart(name, part) {
+  if (!name || !PARTS.includes(part)) return false;
+  const list = idx.byEx.get(name) || [];
+  const allSaved = list.length && list.every((s) => { const e = findEntry(s.date, name); return e && e.part === part; });
+  if (allSaved) { partPick.set(name, part); return true; }
+  if (list.length && !store.col) { toast(storeDownText()); return false; }
+  partPick.set(name, part);
+  if (!list.length) { saveDraftNow(); refreshVisible(); return true; }
+  leaveDraft();
+  let n = 0;
+  for (const s of list) {
+    if (!dayOf(s.date)) continue;
+    const day = dayCopy(s.date);
+    let hit = false;
+    for (const e of day.entries) if (e.name === name) { e.part = part; hit = true; }
+    if (hit) { stage('days', s.date, day); n++; }
+  }
+  committed();
+  toast('‘' + name + '’을(를) ' + part + ' 종목으로 바꿨습니다.' + (n ? ' 지난 기록 ' + n + '일에도 적용했습니다.' : ''));
+  return true;
+}
 const recAmount = (s) => (s.vol > 0 ? fmtVol(s.vol) + ' kg' : nf0.format(s.reps) + '회');
 function rebuild() {
   buildIndex();
@@ -1316,13 +1421,13 @@ function rebuild() {
   updateSyncChip();
 }
 function refreshVisible() {
-  renderHero(); renderChips(); renderPrev(); refreshEntryFoot(); renderCardioChips(); refreshCardioForm(); renderDayList(); updateExportBtn();
+  renderHero(); renderChips(); renderEntryPart(); renderPrev(); refreshEntryFoot(); renderCardioChips(); refreshCardioForm(); renderDayList(); updateExportBtn();
   if (view.tab === 'stats') renderStats();
   if (view.tab === 'body') renderBodyData();
 }
 
 /* ───────────── 기록 화면 ───────────── */
-const view = { tab: 'log', date: todayStr() };
+const view = { tab: 'log', date: todayStr(), part: 'all' };
 const draft = { name: '', rows: [], dirty: false, local: false };
 let autoTimer = 0, draftTimer = 0;
 const blankRows = (n) => Array.from({ length: n }, () => ({ kg: '', reps: '' }));
@@ -1358,7 +1463,7 @@ function sameSets(a, b) {
 function saveDraftNow() {
   clearTimeout(draftTimer);
   if (me.gone || (DEVICE && !me.id)) return;
-  if (draft.name) tmp().set(K.draft, { date: view.date, name: draft.name, rows: draft.rows, dirty: draft.dirty, local: draft.local, at: Date.now() });
+  if (draft.name) tmp().set(K.draft, Object.assign({ date: view.date, name: draft.name, rows: draft.rows, dirty: draft.dirty, local: draft.local, at: Date.now() }, partPick.has(draft.name) ? { part: partPick.get(draft.name) } : null));
   else tmp().del(K.draft);
 }
 function saveDraftSoon() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraftNow, 300); }
@@ -1375,7 +1480,7 @@ function commitDraft(auto) {
   if (saved && sameSets(saved.sets, st.sets)) { draft.dirty = false; draft.local = false; saveDraftNow(); refreshEntryFoot(); return true; }
   if (!store.col) { if (!auto) toast(storeDownText()); return false; }
   const day = dayCopy(view.date);
-  const entry = { name: draft.name, sets: st.sets };
+  const entry = { name: draft.name, part: exPart(draft.name), sets: st.sets };
   const i = day.entries.findIndex((e) => e.name === draft.name);
   if (i >= 0) day.entries[i] = entry; else day.entries.push(entry);
   draft.dirty = false; draft.local = false;
@@ -1403,6 +1508,7 @@ function syncDraftFromSaved() {
 function openEntry(name, focus) {
   leaveDraft();
   draft.name = name; draft.dirty = false; draft.local = false;
+  if (view.part !== 'all' && exPart(name) !== view.part) { view.part = prefs.part = exPart(name); savePrefs(); }   // 다른 부위 종목을 열면 부위 줄도 따라간다
   const saved = findEntry(view.date, name);
   if (saved) draft.rows = rowsFrom(saved.sets);
   else { const prev = prevSession(name, view.date); draft.rows = blankRows(prev ? prev.sets.length : prefs.count); }
@@ -1418,6 +1524,7 @@ function openEntry(name, focus) {
 function chooseName(raw) {
   const name = cleanName(raw); if (!name) return;
   const hit = idx.exList.find((e) => normName(e.name) === normName(name));
+  if (!hit && view.part !== 'all' && !partPick.has(name)) partPick.set(name, view.part);   // 부위를 골라 둔 채 새 종목을 적으면 그 부위로
   openEntry(hit ? hit.name : name, true);
 }
 function setDate(date) {
@@ -1447,7 +1554,7 @@ function renderHero() {
   if (day && day.entries.length) {
     box.append(
       el('div', null, el('span', { class: 'hero-label', text: '총중량' }), el('span', { class: 'hero-num' }, fmtVol(day.vol), el('small', { text: ' kg' }))),
-      el('p', { class: 'hero-meta', text: day.entries.length + '종목 · ' + day.sets + '세트 · ' + nf0.format(day.reps) + '회' + (day.cmin ? ' · 유산소 ' + fmtDur(day.cmin) : '') }));
+      el('p', { class: 'hero-meta', text: partsOfDay(day).join('·') + ' · ' + day.entries.length + '종목 · ' + day.sets + '세트 · ' + nf0.format(day.reps) + '회' + (day.cmin ? ' · 유산소 ' + fmtDur(day.cmin) : '') }));
     return;
   }
   if (day) {
@@ -1463,15 +1570,29 @@ function renderHero() {
   if (last) wrap.append(el('button', { type: 'button', class: 'hero-link', onclick: () => setDate(last.date) }, '지난 운동 ' + fmtDate(last.date) + ' · ' + daySummary(last) + ' 보기'));
   box.append(wrap);
 }
+function pickLogPart(p) {
+  view.part = prefs.part = view.part === p && p !== 'all' ? 'all' : p; savePrefs();
+  renderChips();
+  if (combo.open) renderList();
+}
 function renderChips() {
+  const counts = new Map();
+  for (const e of idx.exList) { const p = exPart(e.name); counts.set(p, (counts.get(p) || 0) + 1); }
+  if (view.part !== 'all' && !PARTS.includes(view.part)) view.part = 'all';
+  partButtons($('ex-parts'), [{ key: 'all', text: '전체' }].concat(PARTS.map((p) => ({ key: p, text: p, count: counts.get(p) || 0 }))), view.part, pickLogPart, '부위');
   const host = clear($('ex-chips'));
-  for (const e of idx.exList.slice(0, 10)) {
+  const shown = view.part === 'all' ? idx.exList.slice(0, 10) : idx.exList.filter((e) => exPart(e.name) === view.part);
+  for (const e of shown) {
     host.append(el('button', { type: 'button', class: 'chip', 'aria-pressed': String(e.name === draft.name), onclick: () => openEntry(e.name, true) }, e.name));
   }
+  host.setAttribute('aria-label', view.part === 'all' ? '최근 종목' : view.part + ' 종목');
   const hint = $('entry-hint');
   if (draft.name) { hint.hidden = true; return; }
   hint.hidden = false;
-  hint.textContent = idx.exList.length
+  if (view.part !== 'all' && !shown.length) { hint.textContent = '아직 ' + view.part + ' 종목이 없습니다. 위 칸에 이름을 적으면 ' + view.part + ' 종목으로 추가됩니다.'; return; }
+  hint.textContent = view.part !== 'all'
+    ? view.part + ' 종목만 보입니다. 새로 적는 종목도 ' + view.part + '(으)로 들어갑니다. ‘전체’를 누르면 최근 종목이 다시 보입니다.'
+    : idx.exList.length
     ? '종목을 고르면 직전 기록·최고 기록과 세트 입력 칸이 나옵니다. 목록에 없는 종목은 이름을 입력하면 바로 추가됩니다.'
     : (!store.hasData && store.phase === 'connecting' ? '기록을 불러오는 중입니다.' : '종목 이름을 직접 입력해 시작하세요. 한 번 저장한 종목은 다음부터 여기에 버튼으로 나옵니다.');
 }
@@ -1483,7 +1604,13 @@ function renderEntry() {
   $('entry-body').hidden = !draft.name;
   if (!draft.name) return;
   $('set-count').value = String(draft.rows.length);
+  renderEntryPart();
   renderSets(); renderPrev(); refreshEntryFoot();
+}
+function renderEntryPart() {
+  if (!draft.name) return;
+  fillPartSelect($('en-part'), exPart(draft.name));
+  $('en-part-note').textContent = partGuessed(draft.name) ? '이름을 보고 고른 부위입니다. 다르면 바꿔 주세요.' : '';
 }
 function renderSets() {
   const host = clear($('sets'));
@@ -1603,7 +1730,7 @@ function renderDayList() {
     const del = armable(el('button', { type: 'button', class: 'btn small quiet plain', 'aria-label': e.name + ' 기록 삭제' }), '삭제', () => deleteEntry(view.date, e.name));
     ul.append(el('li', { class: 'dl-row' + (e.name === draft.name ? ' on' : '') },
       el('button', { type: 'button', class: 'dl-open', title: '이 기록 고치기', onclick: () => { openEntry(e.name, false); $('entry-card').scrollIntoView({ block: 'nearest' }); } },
-        el('span', { class: 'dl-name', text: e.name }), el('span', { class: 'dl-sets' }, setSpans(e.sets))),
+        el('span', { class: 'dl-name' }, e.name, el('span', { class: 'ptag', text: exPart(e.name) })), el('span', { class: 'dl-sets' }, setSpans(e.sets))),
       el('span', { class: 'dl-vol' }, fmtVol(e.vol), el('small', { text: ' kg' })), del));
   }
   if (day.entries.length) ul.append(el('li', { class: 'dl-total' }, el('span', { text: '합계 · ' + day.entries.length + '종목 ' + day.sets + '세트' }), el('span', { class: 'dl-vol' }, fmtVol(day.vol), el('small', { text: ' kg' }))));
@@ -1686,8 +1813,12 @@ function deleteCardio(date, name) {
 const combo = { open: false, items: [], active: -1 };
 function listItems(q) {
   const nq = normName(q), items = [];
-  for (const e of idx.exList) if (!nq || normName(e.name).includes(nq)) items.push({ name: e.name, sub: '최근 ' + fmtDate(e.last, { wd: 'none' }) + ' · 최고 기록 ' + recAmount(e.best) });
-  if (nq && !idx.exList.some((e) => normName(e.name) === nq)) items.push({ name: cleanName(q), isNew: true });
+  for (const e of idx.exList) {
+    const p = exPart(e.name);
+    if (nq ? !normName(e.name).includes(nq) : view.part !== 'all' && p !== view.part) continue;
+    items.push({ name: e.name, sub: p + ' · 최근 ' + fmtDate(e.last, { wd: 'none' }) + ' · 최고 기록 ' + recAmount(e.best) });
+  }
+  if (nq && !idx.exList.some((e) => normName(e.name) === nq)) items.push({ name: cleanName(q), isNew: true, sub: view.part !== 'all' ? view.part : autoPart(q) });
   return items;
 }
 function renderList() {
@@ -1843,13 +1974,14 @@ function drawChart(host, cfg) {
   });
   host.append(s, tip);
 }
-const chartHosts = ['ch-vol', 'ch-top', 'ch-exvol', 'ch-cardio', 'ch-weight', 'ch-muscle', 'ch-fat'];
+const chartHosts = ['ch-part', 'ch-vol', 'ch-top', 'ch-exvol', 'ch-cardio', 'ch-weight', 'ch-muscle', 'ch-fat'];
 function redrawCharts() { for (const id of chartHosts) { const h = $(id); if (h && h._cfg && Math.floor(h.clientWidth) && Math.floor(h.clientWidth) !== h._w) drawChart(h, h._cfg); } }
 
 /* ───────────── 통계 화면 ─────────────
    그래프 기간(mode): day = 고른 달 날짜별(1개월), 3m = 고른 달과 앞의 두 달 날짜별(3개월), month = 고른 달까지 12개월 월별 */
 const ST_MODES = ['day', '3m', 'month'];
-const stats = { ym: ymOf(todayStr()), mode: 'day', ex: null };
+const stats = { ym: ymOf(todayStr()), mode: 'day', ex: null, part: 'all' };
+const PL = () => (stats.part === 'all' ? '' : stats.part + ' ');
 function deltaEl(diff, text, goodUp) {
   const dir = diff > 1e-9 ? 'up' : diff < -1e-9 ? 'down' : 'same';
   if (dir === 'same') return el('span', { class: 'delta', text: '변화 없음' });
@@ -1892,11 +2024,29 @@ function compareBase(ym) {
 function goLog(date) { setDate(date); location.hash = '#log'; showTab('log'); window.scrollTo(0, 0); }
 
 function renderStats() {
-  const ym = stats.ym, cur = idx.months.get(ym), cmp = compareBase(ym), prev = cmp.base;
+  const ym = stats.ym;
   $('st-month').textContent = fmtYm(ym);
   const lastYm = idx.days.length ? ymOf(idx.days[idx.days.length - 1].date) : ymOf(todayStr());
   $('st-next').disabled = ym >= (lastYm > ymOf(todayStr()) ? lastYm : ymOf(todayStr()));
   $('st-mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === stats.mode)));
+  // 부위 단추: 기록이 있는 부위만
+  const counts = new Map();
+  for (const e of idx.exList) { const p = exPart(e.name); counts.set(p, (counts.get(p) || 0) + 1); }
+  if (stats.part !== 'all' && !counts.has(stats.part) && store.hasData) stats.part = 'all';
+  partButtons($('st-part'), [{ key: 'all', text: '전체' }].concat(PARTS.filter((p) => counts.has(p) || p === stats.part).map((p) => ({ key: p, text: p, count: counts.get(p) || 0 }))), stats.part, pickStatsPart, '부위');
+  const full = idx, cmpFull = compareBase(ym);
+  renderPartStats(ym);
+  if (stats.part !== 'all') idx = partIndex(stats.part);
+  try { renderStrength(ym, full, cmpFull); } finally { idx = full; }
+  renderCardioStats(ym);
+}
+function pickStatsPart(p) {
+  stats.part = prefs.stPart = stats.part === p && p !== 'all' ? 'all' : p; savePrefs();
+  $('ex-rename').hidden = true; hideTip(); renderStats();
+}
+/* 근력 통계(타일·총중량·종목별). 부위를 고르면 idx 가 그 부위 묶음으로 바뀐 채 불린다 */
+function renderStrength(ym, full, cmpFull) {
+  const cur = idx.months.get(ym), cmp = compareBase(ym), prev = cmp.base;
   if (!stats.ex || (store.hasData && !idx.byEx.has(stats.ex))) {
     stats.ex = cur && cur.ex.size ? [...cur.ex.values()].reduce((a, b) => (b.vol > a.vol ? b : a)).name : (idx.exList[0] ? idx.exList[0].name : null);
   }
@@ -1908,15 +2058,61 @@ function renderStats() {
   const tiles = clear($('st-tiles'));
   const note = cur && prev ? cmp.label : cur ? cmp.none : '기록 없음';
   const volDelta = cur && prev ? pctDelta(cur.vol, prev.vol, true) : null;
+  const fc = full.months.get(ym), fp = cmpFull.base, fnote = fc && fp ? cmpFull.label : fc ? cmpFull.none : '기록 없음';
   tiles.append(
-    tile('총중량', cur ? fmtVol(cur.vol) : '0', 'kg', volDelta, cur && prev && !volDelta ? '전월 근력 기록 없음' : note),
-    tile('운동한 날', cur ? String(cur.adays) : '0', '일', cur && prev ? absDelta(cur.adays, prev.adays, '일', true) : null, note),
-    tile('세트', cur ? nf0.format(cur.sets) : '0', '세트', cur && prev ? absDelta(cur.sets, prev.sets, '세트', true) : null, note),
-    tile('유산소 시간', cur ? nf0.format(cur.cmin) : '0', '분', cur && prev ? absDelta(cur.cmin, prev.cmin, '분', true) : null, note));
+    tile(PL() + '총중량', cur ? fmtVol(cur.vol) : '0', 'kg', volDelta, cur && prev && !volDelta ? '전월 근력 기록 없음' : note),
+    tile(stats.part === 'all' ? '운동한 날' : PL() + '운동한 날', cur ? String(cur.adays) : '0', '일', cur && prev ? absDelta(cur.adays, prev.adays, '일', true) : null, note),
+    tile(PL() + '세트', cur ? nf0.format(cur.sets) : '0', '세트', cur && prev ? absDelta(cur.sets, prev.sets, '세트', true) : null, note),
+    tile('유산소 시간', fc ? nf0.format(fc.cmin) : '0', '분', fc && fp ? absDelta(fc.cmin, fp.cmin, '분', true) : null, fnote));
   renderVolume(ym);
   renderExTable(ym, cur, cmp);
   renderExDetail(ym);
-  renderCardioStats(ym);
+}
+/* 부위별 총중량: 고른 기간(1개월·3개월·12개월)에 부위마다 운동한 날·세트·총중량과 비중 */
+function partAgg(test) {
+  const out = new Map();
+  for (const d of idx.days) {
+    if (!test(d.date)) continue;
+    for (const e of d.entries) {
+      const p = exPart(e.name);
+      let x = out.get(p);
+      if (!x) out.set(p, x = { part: p, dates: new Set(), sets: 0, vol: 0, ex: new Set() });
+      x.dates.add(d.date); x.sets += e.sets.length; x.vol = round2(x.vol + e.vol); x.ex.add(e.name);
+    }
+  }
+  return out;
+}
+function renderPartStats(ym) {
+  const host = $('ch-part'), tb = clear($('tb-part'));
+  let test, label, prevTest = null, prevLabel = '';
+  if (stats.mode === 'day') {
+    test = (date) => ymOf(date) === ym; label = fmtYm(ym);
+    const pym = addMonths(ym, -1), today = todayStr();
+    if (ym === ymOf(today)) { const cut = +today.slice(8); prevTest = (date) => ymOf(date) === pym && +date.slice(8) <= cut; prevLabel = '전월 1~' + cut + '일 대비'; }
+    else { prevTest = (date) => ymOf(date) === pym; prevLabel = '전월 대비'; }
+  } else if (stats.mode === '3m') { const sp = threeMonths(ym); test = sp.has; label = sp.label; }
+  else { const win = monthWindow(ym, 12); test = (date) => win.includes(ymOf(date)); label = fmtYm(win[0]) + ' ~ ' + fmtYm(ym); }
+  const agg = partAgg(test), prevAgg = prevTest ? partAgg(prevTest) : null;
+  const rows = PARTS.map((p) => agg.get(p)).filter(Boolean);
+  const totVol = rows.reduce((t, x) => t + x.vol, 0), totSets = rows.reduce((t, x) => t + x.sets, 0);
+  $('pt-sub').textContent = label + ' · 부위를 누르면 그 부위만 걸러 봅니다' + (prevAgg ? ' · 증감은 ' + prevLabel : '');
+  drawChart(host, { type: 'bar', slots: PARTS.length, unit: 'kg', height: 170, aria: label + ' 부위별 총중량 막대그래프', empty: '이 기간에는 근력 운동 기록이 없습니다.',
+    pts: PARTS.map((p, i) => { const x = agg.get(p); return x && x.vol > 0 ? { i, v: x.vol, emph: stats.part === p, tip: { title: p, value: fmtVol(x.vol) + ' kg', rows: [['운동한 날', x.dates.size + '일'], ['세트', nf0.format(x.sets) + '세트'], ['종목', [...x.ex].join(', '), 'long']] } } : null; }).filter(Boolean),
+    xt: PARTS.map((p, i) => ({ i, text: p, strong: stats.part === p })) });
+  if (!rows.length) return;
+  const body = el('tbody');
+  for (const x of rows) {
+    const share = totVol > 0 ? x.vol / totVol : totSets ? x.sets / totSets : 0, pv = prevAgg ? prevAgg.get(x.part) : null;
+    body.append(el('tr', { class: x.part === stats.part ? 'on' : null },
+      el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', title: x.part + ' 종목만 보기', onclick: () => { pickStatsPart(x.part); $('st-part').scrollIntoView({ block: 'nearest' }); } }, x.part)),
+      el('td', { class: 'num', text: x.dates.size + '일' }), el('td', { class: 'num', text: nf0.format(x.sets) }),
+      el('td', { class: 'num' }, fmtVol(x.vol), pv ? el('span', { class: 'cell-delta' }, pctDelta(x.vol, pv.vol, true)) : null),
+      el('td', { class: 'num nw' }, el('span', { class: 'sharebar', style: 'width:' + Math.max(2, Math.round(share * 60)) + 'px', 'aria-hidden': 'true' }), nf0.format(Math.round(share * 100)) + '%')));
+  }
+  tb.append(el('table', { class: 'tbl' },
+    el('caption', { class: 'vh', text: label + ' 부위별 운동한 날, 세트, 총중량, 비중' }),
+    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '부위' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: totVol > 0 ? '총중량 비중' : '세트 비중' }))),
+    body));
 }
 function renderCardioStats(ym) {
   const host = $('ch-cardio'), tb = clear($('tb-cardio')), m = idx.months.get(ym), num = (v) => nf0.format(v);
@@ -1984,9 +2180,9 @@ function renderVolume(ym) {
   const host = $('ch-vol'), tb = clear($('tb-vol'));
   if (stats.mode === 'day') {
     const n = daysInMonth(ym), list = idx.days.filter((d) => ymOf(d.date) === ym && d.entries.length), m = idx.months.get(ym);
-    $('vol-title').textContent = '날짜별 총중량';
-    $('vol-sub').textContent = fmtYm(ym) + ' · 그날 한 모든 종목의 중량 × 회수를 더한 값';
-    drawChart(host, { type: 'bar', slots: n, unit: 'kg', aria: fmtYm(ym) + ' 날짜별 총중량 막대그래프', empty: '이 달에는 운동 기록이 없습니다.',
+    $('vol-title').textContent = '날짜별 ' + PL() + '총중량';
+    $('vol-sub').textContent = fmtYm(ym) + ' · 그날 한 ' + (PL() || '모든 ') + '종목의 중량 × 회수를 더한 값';
+    drawChart(host, { type: 'bar', slots: n, unit: 'kg', aria: fmtYm(ym) + ' 날짜별 ' + PL() + '총중량 막대그래프', empty: '이 달에는 ' + PL() + '운동 기록이 없습니다.',
       pts: list.map((d) => ({ i: +d.date.slice(8) - 1, v: d.vol, tip: { title: fmtDate(d.date), value: fmtVol(d.vol) + ' kg', rows: d.entries.map((e) => [e.name, fmtVol(e.vol) + ' kg']) } })),
       xt: [1, 5, 10, 15, 20, 25, n >= 30 ? 30 : n].map((d) => ({ i: d - 1, text: String(d) })) });
     if (!list.length) return;
@@ -2002,17 +2198,17 @@ function renderVolume(ym) {
       el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '합계 · ' + m.days + '일' }), el('td', { class: 'num', text: nf0.format(m.sets) }), el('td', { class: 'num', text: fmtVol(m.vol) })))));
   } else if (stats.mode === '3m') {
     const sp = threeMonths(ym), list = idx.days.filter((d) => sp.has(d.date) && d.entries.length);
-    $('vol-title').textContent = '날짜별 총중량';
-    $('vol-sub').textContent = sp.label + ' · 그날 한 모든 종목의 중량 × 회수를 더한 값';
-    drawChart(host, { type: 'bar', slots: sp.slots, unit: 'kg', xt: sp.xt, seps: sp.seps, aria: sp.label + ' 날짜별 총중량 막대그래프', empty: '이 기간에는 운동 기록이 없습니다.',
+    $('vol-title').textContent = '날짜별 ' + PL() + '총중량';
+    $('vol-sub').textContent = sp.label + ' · 그날 한 ' + (PL() || '모든 ') + '종목의 중량 × 회수를 더한 값';
+    drawChart(host, { type: 'bar', slots: sp.slots, unit: 'kg', xt: sp.xt, seps: sp.seps, aria: sp.label + ' 날짜별 ' + PL() + '총중량 막대그래프', empty: '이 기간에는 ' + PL() + '운동 기록이 없습니다.',
       pts: list.map((d) => ({ i: sp.at(d.date), v: d.vol, tip: { title: fmtDate(d.date), value: fmtVol(d.vol) + ' kg', rows: d.entries.map((e) => [e.name, fmtVol(e.vol) + ' kg']) } })) });
     volMonthTable(tb, sp.months, ym, true);
   } else {
     const win = monthWindow(ym, 12);
-    $('vol-title').textContent = '월별 총중량';
+    $('vol-title').textContent = '월별 ' + PL() + '총중량';
     const running = ymOf(todayStr());
     $('vol-sub').textContent = fmtYm(win[0]) + ' ~ ' + fmtYm(ym) + ' · 파란 막대가 고른 달' + (win.includes(running) ? ' · ' + +running.slice(5) + '월은 오늘까지의 합계' : '');
-    drawChart(host, { type: 'bar', slots: 12, unit: 'kg', aria: '최근 12개월 월별 총중량 막대그래프', empty: '이 기간에는 운동 기록이 없습니다.',
+    drawChart(host, { type: 'bar', slots: 12, unit: 'kg', aria: '최근 12개월 월별 ' + PL() + '총중량 막대그래프', empty: '이 기간에는 ' + PL() + '운동 기록이 없습니다.',
       pts: win.map((mm, i) => { const a = idx.months.get(mm); return a && a.days ? { i, v: a.vol, emph: mm === ym, tip: { title: fmtYm(mm), value: fmtVol(a.vol) + ' kg', rows: [['운동한 날', a.days + '일'], ['세트', nf0.format(a.sets) + '세트']] } } : null; }).filter(Boolean),
       xt: win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym })) });
     volMonthTable(tb, win, ym, false);
@@ -2039,8 +2235,9 @@ function volMonthTable(tb, win, ym, three) {
 }
 function renderExTable(ym, cur, cmp) {
   const tb = clear($('tb-ex'));
-  $('ex-table-sub').textContent = fmtYm(ym) + '에 한 종목 · ' + (cmp.partial ? '최고 중량은 전월 전체, 총중량은 전월 1~' + cmp.cut + '일과 비교' : '증감은 전월과 비교한 값');
-  if (!cur || !cur.ex.size) { tb.append(el('p', { class: 'empty', text: '이 달에는 운동 기록이 없습니다.' })); return; }
+  $('ex-table-title').textContent = PL() + '종목별 변화';
+  $('ex-table-sub').textContent = fmtYm(ym) + '에 한 ' + PL() + '종목 · ' + (cmp.partial ? '최고 중량은 전월 전체, 총중량은 전월 1~' + cmp.cut + '일과 비교' : '증감은 전월과 비교한 값');
+  if (!cur || !cur.ex.size) { tb.append(el('p', { class: 'empty', text: '이 달에는 ' + PL() + '운동 기록이 없습니다.' })); return; }
   const body = el('tbody');
   for (const x of [...cur.ex.values()].sort((a, b) => b.vol - a.vol)) {
     const pt = cmp.full ? cmp.full.ex.get(x.name) : null, pv = cmp.base ? cmp.base.ex.get(x.name) : null;
@@ -2060,6 +2257,7 @@ function renderExDetail(ym) {
   if (!name) { card.hidden = true; return; }
   card.hidden = false;
   $('ex-title').textContent = name;
+  fillPartSelect($('ex-part'), exPart(name));
   const list = idx.byEx.get(name) || [];
   const cm = idx.months.get(ym), pm = idx.months.get(addMonths(ym, -1));
   const cx = cm ? cm.ex.get(name) : null, px = pm ? pm.ex.get(name) : null, first = list[0];
@@ -2146,9 +2344,10 @@ function renameExercise(from, raw) {
     const day = dayCopy(s.date), entries = day.entries;
     const i = entries.findIndex((e) => e.name === from); if (i < 0) continue;
     const j = entries.findIndex((e) => e.name === target);
-    if (j >= 0) { entries[j].sets = entries[j].sets.concat(entries[i].sets); entries.splice(i, 1); } else entries[i].name = target;
+    if (j >= 0) { entries[j].sets = entries[j].sets.concat(entries[i].sets); entries.splice(i, 1); } else { entries[i].name = target; entries[i].part = exPart(from); }
     stage('days', s.date, day);
   }
+  if (partPick.has(from)) { if (!partPick.has(target)) partPick.set(target, partPick.get(from)); partPick.delete(from); }
   if (draft.name === from) draft.name = target;
   stats.ex = target;
   committed(); renderEntry();
@@ -2384,10 +2583,10 @@ async function buildWorkbook(ExcelJS) {
   const rows2 = [];
   for (const day of idx.days) {
     if (!day.entries.length) continue;
-    for (const e of day.entries) rows2.push({ cells: [xdate(day.date), wdName(day.date), e.name, e.sets.length, e.reps, e.top, e.vol], fmts: [DATE], aligns: ['center', 'center'] });
-    rows2.push({ cells: [xdate(day.date), wdName(day.date), '하루 합계', day.sets, day.reps, null, day.vol], fmts: [DATE], aligns: ['center', 'center'], o: { bold: true, fill: SOFT } });
+    for (const e of day.entries) rows2.push({ cells: [xdate(day.date), wdName(day.date), exPart(e.name), e.name, e.sets.length, e.reps, e.top, e.vol], fmts: [DATE], aligns: ['center', 'center', 'center'] });
+    rows2.push({ cells: [xdate(day.date), wdName(day.date), null, '하루 합계', day.sets, day.reps, null, day.vol], fmts: [DATE], aligns: ['center', 'center'], o: { bold: true, fill: SOFT } });
   }
-  table('날짜별합계', [13, 6, 24, 9, 9, 14, 14], ['날짜', '요일', '종목', '세트 수', '총 회수', '최고 중량(kg)', '총중량(kg)'], rows2);
+  table('날짜별합계', [13, 6, 8, 24, 9, 9, 14, 14], ['날짜', '요일', '부위', '종목', '세트 수', '총 회수', '최고 중량(kg)', '총중량(kg)'], rows2);
 
   // 3) 월별 합계
   const yms = [...idx.months.keys()].sort();
@@ -2396,8 +2595,16 @@ async function buildWorkbook(ExcelJS) {
 
   // 4) 종목별 월별
   const rows4 = [];
-  for (const ym of yms) for (const x of [...idx.months.get(ym).ex.values()].sort((a, b) => b.vol - a.vol)) rows4.push({ cells: [ym, x.name, x.days, x.sets, x.top, x.vol], aligns: ['center'] });
-  table('종목별월별', [11, 24, 11, 9, 14, 14], ['월', '종목', '운동한 날', '세트 수', '최고 중량(kg)', '총중량(kg)'], rows4);
+  for (const ym of yms) for (const x of [...idx.months.get(ym).ex.values()].sort((a, b) => b.vol - a.vol)) rows4.push({ cells: [ym, exPart(x.name), x.name, x.days, x.sets, x.top, x.vol], aligns: ['center', 'center'] });
+  table('종목별월별', [11, 8, 24, 11, 9, 14, 14], ['월', '부위', '종목', '운동한 날', '세트 수', '최고 중량(kg)', '총중량(kg)'], rows4);
+
+  // 부위별 월별
+  const rowsP = [];
+  for (const ym of yms) {
+    const agg = partAgg((date) => ymOf(date) === ym);
+    for (const p of PARTS) { const x = agg.get(p); if (x) rowsP.push({ cells: [ym, p, x.dates.size, x.ex.size, x.sets, x.vol], aligns: ['center', 'center'] }); }
+  }
+  table('부위별월별', [11, 8, 11, 9, 9, 14], ['월', '부위', '운동한 날', '종목 수', '세트 수', '총중량(kg)'], rowsP);
 
   // 유산소: 한 줄에 한 종목
   const rowsC = [];
@@ -2410,9 +2617,9 @@ async function buildWorkbook(ExcelJS) {
 
   // 6) 세트 기록: 한 줄에 한 세트
   const rows6 = [];
-  for (const day of idx.days) for (const e of day.entries) e.sets.forEach((s, k) => { const n = rows6.length + 2; rows6.push({ cells: [xdate(day.date), e.name, k + 1, s.kg, s.reps, { formula: 'D' + n + '*E' + n, result: round2(s.kg * s.reps) }], fmts: [DATE], aligns: ['center'] }); });
-  const ws6 = table('세트기록', [13, 24, 7, 11, 8, 15], ['날짜', '종목', '세트', '중량(kg)', '회수', '세트 중량(kg)'], rows6);
-  if (rows6.length) ws6.autoFilter = { from: { row: 1, column: 1 }, to: { row: rows6.length + 1, column: 6 } };
+  for (const day of idx.days) for (const e of day.entries) e.sets.forEach((s, k) => { const n = rows6.length + 2; rows6.push({ cells: [xdate(day.date), exPart(e.name), e.name, k + 1, s.kg, s.reps, { formula: 'E' + n + '*F' + n, result: round2(s.kg * s.reps) }], fmts: [DATE], aligns: ['center', 'center'] }); });
+  const ws6 = table('세트기록', [13, 8, 24, 7, 11, 8, 15], ['날짜', '부위', '종목', '세트', '중량(kg)', '회수', '세트 중량(kg)'], rows6);
+  if (rows6.length) ws6.autoFilter = { from: { row: 1, column: 1 }, to: { row: rows6.length + 1, column: 7 } };
 
   const buf = await wb.xlsx.writeBuffer();
   return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -2758,6 +2965,18 @@ function bind() {
     hideTip(); renderStats();
   });
   $('st-ex').addEventListener('change', (e) => { stats.ex = e.target.value; $('ex-rename').hidden = true; renderStats(); });
+  $('ex-part').addEventListener('change', (e) => {
+    const name = stats.ex, p = e.target.value;
+    if (!name || !setExPart(name, p)) { if (name) e.target.value = exPart(name); return; }
+    if (stats.part !== 'all' && stats.part !== p) { stats.part = prefs.stPart = p; savePrefs(); }   // 다른 부위로 옮긴 종목을 계속 보이게
+    stats.ex = name; renderStats();
+  });
+  $('en-part').addEventListener('change', (e) => {
+    const name = draft.name, p = e.target.value;
+    if (!name || !setExPart(name, p)) { if (name) e.target.value = exPart(name); return; }
+    if (view.part !== 'all' && view.part !== p) { view.part = prefs.part = p; savePrefs(); }
+    renderChips(); renderEntryPart(); renderDayList(); renderHero();
+  });
   $('ex-rename-open').addEventListener('click', () => { const f = $('ex-rename'); f.hidden = !f.hidden; if (!f.hidden) { $('ex-rename-input').value = stats.ex || ''; $('ex-rename-input').focus(); } });
   $('ex-rename-cancel').addEventListener('click', () => { $('ex-rename').hidden = true; });
   $('ex-rename').addEventListener('submit', (e) => { e.preventDefault(); if (stats.ex && renameExercise(stats.ex, $('ex-rename-input').value)) $('ex-rename').hidden = true; });
@@ -2807,6 +3026,8 @@ function start(hot) {
     if (p.count >= 1 && p.count <= 20) prefs.count = Math.floor(p.count);
     for (const k of ['unsaved', 'firstUnsaved', 'backupAt', 'seenNote']) if (isFinite(p[k]) && p[k] > 0) prefs[k] = +p[k];
     if (ST_MODES.includes(p.stMode)) stats.mode = prefs.stMode = p.stMode;
+    if (PARTS.includes(p.part)) view.part = prefs.part = p.part;
+    if (PARTS.includes(p.stPart)) stats.part = prefs.stPart = p.stPart;
   }
   if (!DEVICE) { const lastUid = LS.get(K.uid, null); if (typeof lastUid === 'string' && lastUid) loadLocal(lastUid); }
   buildIndex();
@@ -2815,10 +3036,11 @@ function start(hot) {
   // 세 시간 안에 다시 열면 하던 종목을 그대로 펼친다 (입력하다 만 칸 포함)
   if (d && typeof d.name === 'string' && cleanName(d.name) && Array.isArray(d.rows) && d.rows.length && parseYmd(d.date) && Math.abs(Date.now() - (Number(d.at) || 0)) < 108e5) {
     view.date = d.date; draft.name = cleanName(d.name);
+    if (PARTS.includes(d.part)) partPick.set(draft.name, d.part);
     draft.rows = d.rows.slice(0, 20).map((x) => ({ kg: String((x && x.kg) == null ? '' : x.kg).slice(0, 7), reps: String((x && x.reps) == null ? '' : x.reps).slice(0, 3) }));
     draft.dirty = !!d.dirty; draft.local = !!d.dirty || !!d.local;
   }
-  if (hot.stats && /^\d{4}-\d{2}$/.test(hot.stats.ym)) { stats.ym = hot.stats.ym; stats.mode = ST_MODES.includes(hot.stats.mode) ? hot.stats.mode : 'day'; stats.ex = typeof hot.stats.ex === 'string' ? hot.stats.ex : null; }
+  if (hot.stats && /^\d{4}-\d{2}$/.test(hot.stats.ym)) { stats.ym = hot.stats.ym; stats.mode = ST_MODES.includes(hot.stats.mode) ? hot.stats.mode : 'day'; stats.ex = typeof hot.stats.ex === 'string' ? hot.stats.ex : null; if (PARTS.includes(hot.stats.part)) stats.part = hot.stats.part; }
   if (hot.body && parseYmd(hot.body.date)) { bform.date = hot.body.date; for (const [k] of BF) bform[k] = String(hot.body[k] == null ? '' : hot.body[k]).slice(0, 6); bform.local = !!hot.body.local; if (['3m', '6m', '1y', 'all'].includes(hot.body.range)) bview.range = hot.body.range; }
   bind();
   renderLog();
@@ -2836,8 +3058,8 @@ const hotApi = window.claude && window.claude.hot;
 if (hotApi && typeof hotApi.snapshot === 'function') {
   hotApi.snapshot(() => ({
     tab: view.tab, date: view.date,
-    draft: draft.name ? { date: view.date, name: draft.name, rows: draft.rows, dirty: draft.dirty, local: draft.local, at: Date.now() } : null,
-    stats: { ym: stats.ym, mode: stats.mode, ex: stats.ex },
+    draft: draft.name ? { date: view.date, name: draft.name, rows: draft.rows, dirty: draft.dirty, local: draft.local, at: Date.now(), part: partPick.get(draft.name) } : null,
+    stats: { ym: stats.ym, mode: stats.mode, ex: stats.ex, part: stats.part },
     body: { date: bform.date, weight: bform.weight, muscle: bform.muscle, fat: bform.fat, local: bform.local, range: bview.range },
   }));
 }
