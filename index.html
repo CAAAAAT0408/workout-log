@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>운동관리_v1.6</title>
+<title>운동관리_v1.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -282,6 +282,7 @@ main>section{display:grid;gap:14px}
 .tbl.grouped .sub-row th{padding-left:14px}
 .tbl.grouped tbody tr:last-child th,.tbl.grouped tbody tr:last-child td{border-bottom:1px solid var(--rule);padding-bottom:10px}
 .tbl.recent th:first-child{position:sticky;left:0;background:var(--surface);z-index:1;white-space:nowrap}   /* 좁은 폰에서 세트를 옆으로 넘겨도 날짜는 보이게 */
+.tbl.recent thead th:first-child{z-index:2}
 .tbl.recent th,.tbl.recent td{padding-left:8px;padding-right:8px}
 .tbl.recent thead th.num{white-space:nowrap}
 .tbl.recent .kg{color:var(--ink-3)}
@@ -414,7 +415,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
 
 <header class="top">
   <div class="top-in">
-    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.6</span></h1>
+    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.7</span></h1>
     <nav class="tabs" id="tabs" aria-label="화면 이동">
       <a href="#log" data-tab="log" aria-current="page">기록</a>
       <a href="#stats" data-tab="stats">통계</a>
@@ -584,6 +585,11 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
       <div class="partbar" id="st-part" role="group" aria-label="부위로 걸러 보기"></div>
     </div>
     <div class="tiles" id="st-tiles"></div>
+    <div class="card" id="rc-card">
+      <div class="card-head"><h3 id="rc-title"></h3><p class="sub" id="rc-sub"></p></div>
+      <div class="chart" id="ch-recent"></div>
+      <div class="tablewrap" id="tb-recent"></div>
+    </div>
     <div class="card" id="part-card">
       <div class="card-head"><h3 id="pt-title">부위별 총중량</h3><p class="sub" id="pt-sub"></p></div>
       <div class="chart" id="ch-part"></div>
@@ -625,11 +631,6 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <figure><figcaption id="ch-exvol-cap">총중량</figcaption><div class="chart" id="ch-exvol"></div></figure>
       </div>
       <div class="tablewrap" id="tb-ses"></div>
-    </div>
-    <div class="card" id="rc-card">
-      <div class="card-head"><h3 id="rc-title"></h3><p class="sub" id="rc-sub"></p></div>
-      <div class="chart" id="ch-recent"></div>
-      <div class="tablewrap" id="tb-recent"></div>
     </div>
     <div class="card">
       <div class="card-head"><h3 id="cd-title">날짜별 유산소 시간</h3><p class="sub" id="cd-sub"></p></div>
@@ -2366,13 +2367,13 @@ function renderExDetail(ym) {
 /* 고른 종목의 최근 30회: 고른 달·기간과 상관없이 가장 최근에 한 30일. 막대 하나가 한 번(최고 중량), 표는 세트마다 중량×회수 */
 const RECENT_N = 30;
 function renderRecent(name) {
-  const all = (name && idx.byEx.get(name)) || [], list = all.slice(-RECENT_N), tb = clear($('tb-recent'));
+  const all = (name && idx.byEx.get(name)) || [], list = all.slice(-RECENT_N), tb = clearList('tb-recent');
   $('rc-card').hidden = !list.length;
   if (!list.length) return;
   const bodyw = list.every((s) => !s.top), thisYear = todayStr().slice(0, 4);   // 맨몸 종목은 중량이 없으므로 회수로 그린다
   const dateText = (d) => fmtDate(d, { year: d.slice(0, 4) !== thisYear });
   $('rc-title').textContent = name + ' 최근 ' + RECENT_N + '회';
-  $('rc-sub').textContent = '막대 하나가 한 번 · ' + (bodyw ? '그날 회수 합계' : '그날 최고 중량 (kg)') + ' · 위에서 고른 기간과 상관없이 가장 최근 기록' + (all.length < RECENT_N ? ' · 지금까지 ' + all.length + '회' : '');
+  $('rc-sub').textContent = '막대 하나가 운동 한 번 · ' + (bodyw ? '그날 회수 합계' : '그날 최고 중량 (kg)') + ' · 종목은 위 ‘종목’ 칸에서 고릅니다' + (all.length < RECENT_N ? ' · 지금까지 ' + all.length + '회' : '');
   drawChart($('ch-recent'), { type: 'bar', slots: list.length < 10 ? 10 : list.length, unit: bodyw ? '회' : 'kg', fmt: bodyw ? (v) => nf0.format(v) : fmtKg, height: 220, labelAll: true, aria: name + ' 최근 ' + list.length + '회 ' + (bodyw ? '회수' : '최고 중량') + ' 막대그래프',
     pts: list.map((s, i) => ({ i, v: bodyw ? s.reps : s.top, tip: { title: dateText(s.date), value: bodyw ? nf0.format(s.reps) + '회' : fmtKg(s.top) + ' kg', rows: s.sets.map((x, k) => [(k + 1) + '세트', (x.kg > 0 ? fmtKg(x.kg) + ' kg × ' : '맨몸 × ') + x.reps + '회']) } })),
     xt: list.map((s, i) => ({ i, text: +s.date.slice(5, 7) + '/' + +s.date.slice(8) })) });
@@ -2381,6 +2382,7 @@ function renderRecent(name) {
     el('th', { scope: 'row' }, el('button', { type: 'button', class: 'linkbtn', title: '이 날 기록 열기', onclick: () => goLog(s.date) }, dateText(s.date))),
     Array.from({ length: cols }, (_, k) => { const x = s.sets[k]; return x ? el('td', { class: 'num' }, el('span', { class: 'kg', text: (x.kg > 0 ? fmtKg(x.kg) : '맨몸') + '×' }), el('span', { class: 'rp', text: String(x.reps) })) : el('td', { class: 'num' }, el('span', { class: 'kg', text: '–' })); }),
     el('td', { class: 'num rp', text: nf0.format(s.reps) }), el('td', { class: 'num', text: s.top ? fmtKg(s.top) : '–' }), el('td', { class: 'num', text: fmtVol(s.vol) })));
+  longList(tb, name + ' 최근 ' + list.length + '회 세트별 기록');
   tb.append(el('table', { class: 'tbl recent' },
     el('caption', { class: 'vh', text: name + ' 최근 ' + list.length + '회 세트별 중량과 회수' }),
     el('thead', null, el('tr', null, el('th', { scope: 'col', text: '날짜' }), Array.from({ length: cols }, (_, k) => el('th', { scope: 'col', class: 'num', text: (k + 1) + '세트' })),

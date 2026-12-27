@@ -29,7 +29,9 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(new Promise((resolve, reject) => {
       let done = false;
       const timer = setTimeout(() => { fromCache(req).then((hit) => { if (hit && !done) { done = true; resolve(hit); } }); }, 4000);
-      fetch(req).then((res) => { clearTimeout(timer); keep(req, res); if (!done) { done = true; resolve(res); } })
+      // 페이지는 브라우저가 들고 있던 옛 사본(GitHub Pages 는 10분) 대신 새 것이 있는지 늘 물어본다
+      const get = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(req);
+      get.then((res) => { clearTimeout(timer); keep(req, res); if (!done) { done = true; resolve(res); } })
         .catch(() => { clearTimeout(timer); fromCache(req).then((hit) => { if (done) return; done = true; if (hit) resolve(hit); else reject(new Error('offline')); }); });
     }));
     return;
