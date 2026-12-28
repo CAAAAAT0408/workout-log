@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>운동관리_v1.7</title>
+<title>운동관리_v1.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -324,6 +324,7 @@ figcaption{font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:4px
 .chart .cross{stroke:var(--axis);stroke-width:1}
 .chart .hit{fill:transparent}
 .chart .vlabel{fill:var(--ink);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.chart .vlabel.small{font-size:11px}
 .chart-empty{color:var(--ink-3);font-size:14px;padding:18px 0}
 .tip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);border-radius:6px;padding:8px 10px;font-size:12.5px;line-height:1.4;width:max-content;max-width:250px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .tip-title{color:var(--tip-ink-2)}
@@ -415,7 +416,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
 
 <header class="top">
   <div class="top-in">
-    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.7</span></h1>
+    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.8</span></h1>
     <nav class="tabs" id="tabs" aria-label="화면 이동">
       <a href="#log" data-tab="log" aria-current="page">기록</a>
       <a href="#stats" data-tab="stats">통계</a>
@@ -1944,10 +1945,11 @@ function drawChart(host, cfg) {
       marks.set(p, { node: bar, x: X(p.i), y }); s.append(bar);
     }
     // 값 글자: 보통은 고른 막대(없으면 가장 큰 막대)에만, labelAll 이면 칸이 넉넉할 때 막대마다
-    const every = cfg.labelAll && band >= Math.max(...pts.map((p) => fmt(p.v).length)) * 7.2 + 4;
+    const wide = cfg.labelAll ? Math.max(...pts.map((p) => fmt(p.v).replace(/[.,]/g, '').length + (fmt(p.v).match(/[.,]/g) || []).length * 0.5)) : 0;
+    const every = cfg.labelAll && band >= wide * 6.6 + 3, small = every && band < wide * 7.2 + 5;   // 빠듯하면 글자를 조금 줄여서라도 막대마다
     for (const q of every ? pts : [pts.find((p) => p.emph) || pts.reduce((a, b) => (b.v > a.v ? b : a))]) {
       const m = marks.get(q), txt = fmt(q.v), half = txt.length * 3.6;
-      s.append(svg('text', { x: Math.max(L + half, Math.min(W - R - half, m.x)), y: m.y - 6, class: 'vlabel', 'text-anchor': 'middle' }, txt));
+      s.append(svg('text', { x: Math.max(L + half, Math.min(W - R - half, m.x)), y: m.y - 6, class: 'vlabel' + (small ? ' small' : ''), 'text-anchor': 'middle' }, txt));
     }
   } else {
     if (pts.length > 1) s.append(svg('path', { class: 'line', d: pts.map((p, k) => (k ? 'L' : 'M') + X(p.i).toFixed(1) + ',' + Y(p.v).toFixed(1)).join('') }));
@@ -2364,7 +2366,7 @@ function renderExDetail(ym) {
     exMonthTable(tb, rows, ym, name);
   }
 }
-/* 고른 종목의 최근 30회: 고른 달·기간과 상관없이 가장 최근에 한 30일. 막대 하나가 한 번(최고 중량), 표는 세트마다 중량×회수 */
+/* 고른 종목의 최근 30회: 고른 달·기간과 상관없이 가장 최근에 한 30일. 막대 하나가 한 번(그날 총중량), 표는 세트마다 중량×회수 */
 const RECENT_N = 30;
 function renderRecent(name) {
   const all = (name && idx.byEx.get(name)) || [], list = all.slice(-RECENT_N), tb = clearList('tb-recent');
@@ -2373,9 +2375,9 @@ function renderRecent(name) {
   const bodyw = list.every((s) => !s.top), thisYear = todayStr().slice(0, 4);   // 맨몸 종목은 중량이 없으므로 회수로 그린다
   const dateText = (d) => fmtDate(d, { year: d.slice(0, 4) !== thisYear });
   $('rc-title').textContent = name + ' 최근 ' + RECENT_N + '회';
-  $('rc-sub').textContent = '막대 하나가 운동 한 번 · ' + (bodyw ? '그날 회수 합계' : '그날 최고 중량 (kg)') + ' · 종목은 위 ‘종목’ 칸에서 고릅니다' + (all.length < RECENT_N ? ' · 지금까지 ' + all.length + '회' : '');
-  drawChart($('ch-recent'), { type: 'bar', slots: list.length < 10 ? 10 : list.length, unit: bodyw ? '회' : 'kg', fmt: bodyw ? (v) => nf0.format(v) : fmtKg, height: 220, labelAll: true, aria: name + ' 최근 ' + list.length + '회 ' + (bodyw ? '회수' : '최고 중량') + ' 막대그래프',
-    pts: list.map((s, i) => ({ i, v: bodyw ? s.reps : s.top, tip: { title: dateText(s.date), value: bodyw ? nf0.format(s.reps) + '회' : fmtKg(s.top) + ' kg', rows: s.sets.map((x, k) => [(k + 1) + '세트', (x.kg > 0 ? fmtKg(x.kg) + ' kg × ' : '맨몸 × ') + x.reps + '회']) } })),
+  $('rc-sub').textContent = '막대 하나가 운동 한 번 · ' + (bodyw ? '그날 회수 합계' : '그날 총중량 (중량 × 회수 합계, kg)') + ' · 종목은 위 ‘종목’ 칸에서 고릅니다' + (all.length < RECENT_N ? ' · 지금까지 ' + all.length + '회' : '');
+  drawChart($('ch-recent'), { type: 'bar', slots: list.length < 10 ? 10 : list.length, unit: bodyw ? '회' : 'kg', fmt: bodyw ? (v) => nf0.format(v) : fmtVol, height: 220, labelAll: true, aria: name + ' 최근 ' + list.length + '회 ' + (bodyw ? '회수' : '하루 총중량') + ' 막대그래프',
+    pts: list.map((s, i) => ({ i, v: bodyw ? s.reps : s.vol, tip: { title: dateText(s.date), value: bodyw ? nf0.format(s.reps) + '회' : fmtVol(s.vol) + ' kg', rows: s.sets.map((x, k) => [(k + 1) + '세트', (x.kg > 0 ? fmtKg(x.kg) + ' kg × ' : '맨몸 × ') + x.reps + '회']) } })),
     xt: list.map((s, i) => ({ i, text: +s.date.slice(5, 7) + '/' + +s.date.slice(8) })) });
   const cols = Math.max(...list.map((s) => s.sets.length)), body = el('tbody');
   for (const s of list.slice().reverse()) body.append(el('tr', null,
