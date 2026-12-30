@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>운동관리_v1.9</title>
+<title>운동관리_v2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -103,7 +103,6 @@ main>section{display:grid;gap:14px}
 .card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:14px;min-width:0}
 .card h3{font-size:16px;font-weight:700;line-height:1.3}
 .card-head{display:grid;gap:2px;margin-bottom:12px}
-.card-head.row{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .sub{color:var(--ink-3);font-size:13px}
 .hint{color:var(--ink-3);font-size:14px;margin-top:12px}
 .cols{display:grid;gap:14px;align-items:start}
@@ -159,12 +158,10 @@ main>section{display:grid;gap:14px}
 .pchip[aria-pressed="true"] small{color:inherit;opacity:.75}
 .ptag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .partrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.partrow label,.head-tools label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.partrow label{font-size:13px;font-weight:600;color:var(--ink-2)}
 .minisel{height:38px;border:1px solid var(--field-line);border-radius:6px;background:var(--surface);color:var(--ink);padding:0 6px;font-size:15px}
 .partrow .pr-note{font-size:12.5px;color:var(--ink-3)}
-.head-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 8px}
-.sharebar{display:inline-block;height:8px;border-radius:2px;background:var(--series);vertical-align:middle;margin-right:6px}
-.filters .partbar{flex-basis:100%;margin-top:0}
+.filters .partbar{margin-top:0}
 
 /* 세트 입력 */
 #entry-body{display:grid;gap:14px;margin-top:14px}
@@ -250,9 +247,6 @@ main>section{display:grid;gap:14px}
 .seg button:first-child{border-left:0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .seg button:focus-visible{outline-offset:-3px}
-.selwrap{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px}
-.selwrap label{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
-.selwrap select{height:40px;flex:1;min-width:0;max-width:340px;border:1px solid var(--field-line);border-radius:6px;background:var(--surface);padding:0 8px;font-size:16px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:12px;display:grid;gap:2px;align-content:start;min-width:0}
 .tile-label{font-size:13px;font-weight:600;color:var(--ink-2)}
@@ -263,7 +257,7 @@ main>section{display:grid;gap:14px}
 .delta.good{color:var(--good)}
 .delta .arr{font-size:.78em}
 .tablewrap{overflow-x:auto;margin-top:12px;position:relative}   /* 화면 읽기용 숨은 글자(.vh)도 표 안에 머물게 — 좁은 폰에서 페이지가 옆으로 밀리지 않게 */
-.tablewrap.long{max-height:440px;overflow-y:auto}   /* 3개월 날짜별 목록: 길어서 칸 안에서 넘겨 본다 */
+.tablewrap.long{max-height:440px;overflow-y:auto}   /* 긴 표는 칸 안에서 넘겨 본다 */
 .tablewrap.long thead th{position:sticky;top:0;background:var(--surface);z-index:1;box-shadow:inset 0 -1px 0 var(--axis)}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
@@ -277,42 +271,62 @@ main>section{display:grid;gap:14px}
 .tbl tr.on th,.tbl tr.on td{background:var(--accent-soft)}
 .tbl .nw{white-space:nowrap}
 .linkbtn{border:0;background:transparent;padding:0;color:var(--accent-text);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.tbl.grouped .grp th,.tbl.grouped .grp td{font-weight:700;border-bottom:0;padding-top:10px;padding-bottom:2px}
-.tbl.grouped .sub-row th,.tbl.grouped .sub-row td{font-weight:400;color:var(--ink-2);border-bottom:0;padding-top:2px;padding-bottom:2px}
-.tbl.grouped .sub-row th{padding-left:14px}
-.tbl.grouped tbody tr:last-child th,.tbl.grouped tbody tr:last-child td{border-bottom:1px solid var(--rule);padding-bottom:10px}
 .tbl.recent th:first-child{position:sticky;left:0;background:var(--surface);z-index:1;white-space:nowrap}   /* 좁은 폰에서 세트를 옆으로 넘겨도 날짜는 보이게 */
 .tbl.recent thead th:first-child{z-index:2}
 .tbl.recent th,.tbl.recent td{padding-left:8px;padding-right:8px}
 .tbl.recent thead th.num{white-space:nowrap}
 .tbl.recent .kg{color:var(--ink-3)}
 .tbl.recent .rp{font-weight:700}
-.cnt-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.cnt-grid h4{font-size:14.5px;font-weight:700;margin:6px 0 0}
-.tbl.weeks thead th{white-space:nowrap}
-.tbl.weeks tbody tr{cursor:pointer}
-.tbl.weeks tbody tr:hover th,.tbl.weeks tbody tr:hover td{background:var(--surface-2)}
-.tbl.weeks tbody tr.on th,.tbl.weeks tbody tr.on td{background:var(--accent-soft)}
-.tbl.weeks .tot{font-weight:700}
-.tbl .zero{color:var(--ink-3);font-weight:400}
-.cell-sets{display:block;font-weight:400;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;margin-top:2px}
-.cell-delta{display:block;font-size:12px}
+/* 주별 운동 요약: 위는 기간 고르기(칸마다 횟수), 아래는 부위마다 한 종목과 안 한 종목 */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.wk{display:grid;align-content:start;gap:1px;min-width:0;padding:8px 10px 6px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);text-align:left}
+.wk:hover{background:var(--surface-2)}
+.wk[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-text)}
+.wk-r{font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-n{font-size:19px;font-weight:700;line-height:1.3}
+.wk-s{font-size:12px;color:var(--ink-3);min-height:18px;white-space:nowrap}
+.sumline{margin-top:14px}
+.sumline b{font-size:17px}
+.sumhint{border-top:1px solid var(--rule);padding-top:10px}
+.sumtb{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.sumtb th,.sumtb td{padding:11px 12px;border-top:1px solid var(--rule);text-align:left;vertical-align:top;font-weight:400}
+.sumtb thead th{padding-top:7px;padding-bottom:7px;border-top:0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.sumtb thead b{color:var(--ink)}
+.sumtb .off{background:var(--surface-2)}
+.sumtb .pt{font-size:15.5px;font-weight:700}
+.sumtb .ct{font-size:15.5px;font-weight:700;color:var(--accent-text)}
+.sumtb .ct.none{color:var(--ink-3)}
+.sumtb small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-3)}
+.lns{display:grid;gap:5px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 30px 46px 76px;gap:0 8px;align-items:baseline;font-variant-numeric:tabular-nums}
+.ln-name{min-width:0;padding:0;border:0;background:transparent;color:var(--ink);font-weight:600;text-align:left;overflow-wrap:anywhere}
+button.ln-name:hover{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.ln-n,.ln-s,.ln-v,.ln-d{text-align:right;white-space:nowrap}
+.ln-n{font-weight:700}
+.ln-s,.ln-v,.ln-d,.ln-none{color:var(--ink-3)}
+.ln.cd{grid-template-columns:minmax(0,1fr) 30px 130px}
+.off .ln{grid-template-columns:minmax(0,1fr) auto}
+.off .ln-name{font-weight:500}
+.exhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:6px}
+.exhead h3{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+#rc-card .exhead h3{flex-basis:200px}
+.exhead .btn{padding:0 4px;margin-left:auto}
+.exhead h3 span{white-space:nowrap}
+#st-ex{height:40px;min-width:0;max-width:260px;padding:0 6px;border:1px solid var(--field-line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:16px;font-weight:700}
+#rc-card{scroll-margin-top:66px}
+.sub+.chart{margin-top:10px}
+#cd-fig{margin-top:16px}
+.more{margin-top:12px}
+.more summary{width:max-content;padding:4px 0;color:var(--accent-text);font-size:13.5px;font-weight:600;cursor:pointer}
+.more .tablewrap{margin-top:6px}
 .empty{color:var(--ink-3);font-size:14px;padding:6px 0}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0 0 14px}
-.facts dt{font-size:12.5px;color:var(--ink-2);font-weight:600}
-.facts dd{font-size:16px;font-weight:700}
-.facts dd small{display:block;font-size:12px;font-weight:500;color:var(--ink-3)}
 .rename{display:grid;gap:8px;margin:0 0 14px;padding:12px;background:var(--surface-2);border-radius:6px}
 .rename label{font-size:13px;font-weight:600;color:var(--ink-2)}
 .rename-row{display:flex;flex-wrap:wrap;gap:8px}
 .rename input{flex:1 1 200px;min-width:0;height:44px;padding:0 12px;font-size:16px;border:1px solid var(--field-line);border-radius:6px;background:var(--surface)}
 .rename p{font-size:12.5px;color:var(--ink-3)}
-.two,.three,.pair{display:grid;gap:18px}
-.two>*,.three>*{min-width:0}   /* 창이 좁아지면 그래프도 따라 줄어들게 */
-.pair{gap:14px;align-items:start}
-.strips{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.strips figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
-.strips figcaption small{font-weight:400;font-size:13px;color:var(--ink-3)}
+.three{display:grid;gap:18px}
+.three>*{min-width:0}   /* 창이 좁아지면 그래프도 따라 줄어들게 */
 figcaption{font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:4px}
 
 /* 그래프 */
@@ -396,20 +410,34 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
   .hero-num{font-size:54px}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tiles.side{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sumtb th:first-child{width:148px;padding-left:2px}
+  .sumtb .off{width:46%}
   .monthstep h2,.pagehead{font-size:30px}
 }
 @media (min-width:920px){
   .cols{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)}
-  .pair{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-  .cnt-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px}
-  #tb-ses,#tb-body,#tb-cardio{max-width:820px}
+  #tb-body{max-width:820px}
+}
+@media (min-width:1060px){
+  .sumtb .off .lns{display:block;columns:2;column-gap:28px}
+  .sumtb .off .ln{break-inside:avoid;margin-bottom:5px}
+}
+@media (max-width:759px){   /* 폰: 부위마다 위아래로 */
+  .sumtb,.sumtb tbody,.sumtb tr,.sumtb tbody th,.sumtb td{display:block;width:auto}
+  .sumtb thead{display:none}
+  .sumtb tr{padding:12px 0;border-top:1px solid var(--rule)}
+  .sumtb tbody th,.sumtb td{padding:0;border:0}
+  .sumtb small{display:inline;margin-left:6px}
+  .sumtb td::before{content:attr(data-h);display:block;margin:9px 0 4px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+  .sumtb td.off{margin-top:10px;padding:1px 10px 9px;border-radius:6px}
+  .ln{grid-template-columns:minmax(0,1fr) 30px 46px}
+  .ln.cd{grid-template-columns:minmax(0,1fr) 30px auto}
+  .ln:not(.cd) .ln-v{display:none}
+  .wk{padding:7px 8px 5px}
+  .wk-r{font-size:12px}
 }
 @media (max-width:419px){
-  .tbl.weeks th,.tbl.weeks td{padding-left:3px;padding-right:3px}
-  .tbl.weeks thead th{font-size:11.5px}
   .cd-form{grid-template-columns:minmax(0,1fr) auto}
   .cd-form .cd-name{grid-column:1/-1}
   .top-in{padding:0 12px}
@@ -427,7 +455,7 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
 
 <header class="top">
   <div class="top-in">
-    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v1.9</span></h1>
+    <h1 class="brand">운동관리<span class="ver" style="font-size:.6em;font-weight:normal;opacity:.75;margin-left:6px">_v2.0</span></h1>
     <nav class="tabs" id="tabs" aria-label="화면 이동">
       <a href="#log" data-tab="log" aria-current="page">기록</a>
       <a href="#stats" data-tab="stats">통계</a>
@@ -585,80 +613,48 @@ body[data-gate] .tabs,body[data-gate] .tools,body[data-gate] #notice,body[data-g
         <h2 class="display" id="st-month">&nbsp;</h2>
         <button type="button" class="stepbtn" id="st-next" aria-label="다음 달">›</button>
       </div>
-      <div class="seg" id="st-mode" role="group" aria-label="그래프 기간">
-        <button type="button" data-mode="day" aria-pressed="true" title="고른 달을 날짜별로">1개월</button>
-        <button type="button" data-mode="3m" aria-pressed="false" title="고른 달과 앞의 두 달을 날짜별로">3개월</button>
-        <button type="button" data-mode="month" aria-pressed="false" title="고른 달까지 12개월을 월별로">12개월</button>
-      </div>
-      <div class="selwrap">
-        <label for="st-ex">종목</label>
-        <select id="st-ex"></select>
-      </div>
       <div class="partbar" id="st-part" role="group" aria-label="부위로 걸러 보기"></div>
     </div>
-    <div class="tiles" id="st-tiles"></div>
-    <div class="card" id="cnt-card">
-      <div class="card-head"><h3 id="cnt-title">운동 횟수</h3><p class="sub" id="cnt-sub"></p></div>
-      <dl class="facts" id="cnt-facts"></dl>
-      <div class="cnt-grid">
-        <div class="tablewrap" id="tb-weeks" style="margin-top:0"></div>
-        <div id="wk-detail">
-          <h4 id="wk-title"></h4>
-          <div class="tablewrap" id="tb-week" style="margin-top:4px"></div>
-        </div>
-      </div>
+    <div class="card" id="sum-card">
+      <div class="card-head"><h3 id="sum-title">주별 운동 요약</h3><p class="sub">주를 누르면 표가 그 주로 바뀝니다 · 하루에 한 번이라도 하면 1회 · 한 주는 월~일</p></div>
+      <div class="weeks" id="sum-weeks" role="group" aria-label="볼 기간"></div>
+      <p class="sumline" id="sum-line" role="status"></p>
+      <p class="sub" id="sum-diff"></p>
+      <div id="sum-table"></div>
+      <p class="sub sumhint" id="sum-hint" hidden>안 한 종목은 오래 안 한 것부터 적었고, 옆은 마지막으로 한 뒤 지난 날수입니다. 종목을 누르면 아래에 그 종목의 최근 30회가 나옵니다.</p>
     </div>
     <div class="card" id="rc-card">
-      <div class="card-head"><h3 id="rc-title"></h3><p class="sub" id="rc-sub"></p></div>
+      <div class="exhead">
+        <h3><select id="st-ex" aria-label="종목 고르기"></select> <span>최근 30회</span></h3>
+        <button type="button" class="btn quiet small" id="ex-rename-open">종목 수정</button>
+      </div>
+      <form class="rename" id="ex-rename" autocomplete="off" novalidate hidden>
+        <label for="ex-rename-input">종목 이름</label>
+        <div class="rename-row">
+          <input id="ex-rename-input" type="text" maxlength="40" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn primary">이름 바꾸기</button>
+          <button type="button" class="btn" id="ex-rename-cancel">닫기</button>
+        </div>
+        <div class="partrow"><label for="ex-part">부위</label><select id="ex-part" class="minisel"></select><span class="pr-note">고르면 바로 바뀝니다</span></div>
+        <p>이름과 부위 모두 이 종목의 모든 날짜 기록에 적용됩니다. 이미 있는 종목 이름을 쓰면 두 종목의 기록이 합쳐집니다.</p>
+      </form>
+      <p class="sub" id="rc-sub"></p>
       <div class="chart" id="ch-recent"></div>
       <div class="tablewrap" id="tb-recent"></div>
     </div>
-    <div class="card" id="part-card">
-      <div class="card-head"><h3 id="pt-title">부위별 총중량</h3><p class="sub" id="pt-sub"></p></div>
-      <div class="chart" id="ch-part"></div>
-      <div class="strips" id="ch-part-days" hidden></div>
-      <div class="tablewrap" id="tb-part"></div>
-    </div>
-    <div class="pair">
-      <div class="card">
-        <div class="card-head"><h3 id="vol-title">날짜별 총중량</h3><p class="sub" id="vol-sub"></p></div>
-        <div class="chart" id="ch-vol"></div>
-        <div class="tablewrap" id="tb-vol"></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3 id="ex-table-title">종목별 변화</h3><p class="sub" id="ex-table-sub"></p></div>
-        <div class="tablewrap" id="tb-ex" style="margin-top:0"></div>
-      </div>
-    </div>
-    <div class="card" id="ex-card">
-      <div class="card-head row">
-        <h3 id="ex-title"></h3>
-        <div class="head-tools">
-          <label for="ex-part">부위</label>
-          <select id="ex-part" class="minisel"></select>
-          <button type="button" class="btn quiet small" id="ex-rename-open">이름 바꾸기</button>
+    <div class="card" id="vol-card">
+      <div class="exhead">
+        <h3 id="vol-title">날짜별 총중량</h3>
+        <div class="seg" id="st-mode" role="group" aria-label="그래프 기간">
+          <button type="button" data-mode="day" aria-pressed="true" title="고른 달을 날짜별로">1개월</button>
+          <button type="button" data-mode="3m" aria-pressed="false" title="고른 달과 앞의 두 달을 날짜별로">3개월</button>
+          <button type="button" data-mode="month" aria-pressed="false" title="고른 달까지 12개월을 월별로">12개월</button>
         </div>
       </div>
-      <form class="rename" id="ex-rename" autocomplete="off" novalidate hidden>
-        <label for="ex-rename-input">새 종목 이름</label>
-        <div class="rename-row">
-          <input id="ex-rename-input" type="text" maxlength="40" autocapitalize="off" spellcheck="false">
-          <button type="submit" class="btn primary">바꾸기</button>
-          <button type="button" class="btn" id="ex-rename-cancel">취소</button>
-        </div>
-        <p>이 종목의 모든 날짜 기록에 적용됩니다. 이미 있는 종목 이름을 쓰면 두 종목의 기록이 합쳐집니다.</p>
-      </form>
-      <dl class="facts" id="ex-facts"></dl>
-      <div class="two">
-        <figure><figcaption id="ch-top-cap">최고 중량</figcaption><div class="chart" id="ch-top"></div></figure>
-        <figure><figcaption id="ch-exvol-cap">총중량</figcaption><div class="chart" id="ch-exvol"></div></figure>
-      </div>
-      <div class="tablewrap" id="tb-ses"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><h3 id="cd-title">날짜별 유산소 시간</h3><p class="sub" id="cd-sub"></p></div>
-      <div class="chart" id="ch-cardio"></div>
-      <div class="tablewrap" id="tb-cardio"></div>
+      <p class="sub" id="vol-sub"></p>
+      <div class="chart" id="ch-vol"></div>
+      <figure id="cd-fig" hidden><figcaption id="cd-cap"></figcaption><div class="chart" id="ch-cardio"></div></figure>
+      <details class="more" id="vol-more"><summary>표로 보기</summary><div class="tablewrap" id="tb-vol"></div></details>
     </div>
   </section>
 
@@ -1915,7 +1911,7 @@ function drawChart(host, cfg) {
   if (!pts.length) { host.append(el('p', { class: 'chart-empty', text: cfg.empty || '표시할 기록이 없습니다.' })); return; }
   const isBar = cfg.type === 'bar', H = cfg.height || 200, fmt = cfg.fmt || fmtVol;
   const vals = pts.map((p) => p.v);
-  let lo = 0, hi = Math.max(...vals, cfg.max || 0);   // max: 여러 그래프의 세로축을 맞출 때
+  let lo = 0, hi = Math.max(...vals);
   if (!isBar) {
     lo = Math.min(...vals);
     const padv = Math.max((hi - lo) * 0.2, Math.abs(hi) * 0.04, 0.5);
@@ -2018,13 +2014,15 @@ function drawChart(host, cfg) {
   });
   host.append(s, tip);
 }
-const chartHosts = ['ch-part', 'ch-vol', 'ch-top', 'ch-exvol', 'ch-recent', 'ch-cardio', 'ch-weight', 'ch-muscle', 'ch-fat'];
-function redrawCharts() { for (const h of [...chartHosts.map($), ...$('ch-part-days').querySelectorAll('.chart')]) { if (h && h._cfg && Math.floor(h.clientWidth) && Math.floor(h.clientWidth) !== h._w) drawChart(h, h._cfg); } }
+const chartHosts = ['ch-recent', 'ch-vol', 'ch-cardio', 'ch-weight', 'ch-muscle', 'ch-fat'];
+function redrawCharts() { for (const h of chartHosts.map($)) { if (h && h._cfg && Math.floor(h.clientWidth) && Math.floor(h.clientWidth) !== h._w) drawChart(h, h._cfg); } }
 
 /* ───────────── 통계 화면 ─────────────
-   그래프 기간(mode): day = 고른 달 날짜별(1개월), 3m = 고른 달과 앞의 두 달 날짜별(3개월), month = 고른 달까지 12개월 월별 */
+   카드 세 장: ① 주별 운동 요약(한 종목·안 한 종목 표) ② 고른 종목의 최근 30회 ③ 기간별 총중량 그래프.
+   같은 숫자를 여러 카드에 되풀이하지 않는다. 부위를 고르면 세 카드 모두 그 부위만 본다.
+   그래프 기간(mode)은 ③에만 쓴다: day = 고른 달 날짜별(1개월), 3m = 고른 달과 앞의 두 달 날짜별(3개월), month = 고른 달까지 12개월 월별 */
 const ST_MODES = ['day', '3m', 'month'];
-const stats = { ym: ymOf(todayStr()), mode: 'day', ex: null, part: 'all', wk: null };   // wk: 운동 횟수에서 고른 주(월요일 날짜)
+const stats = { ym: ymOf(todayStr()), mode: 'day', ex: null, part: 'all', wk: null };   // wk: 요약에서 고른 기간 — 'month' 그 달 전체, 월요일 날짜면 그 주, null 이면 알아서
 const PL = () => (stats.part === 'all' ? '' : stats.part + ' ');
 function deltaEl(diff, text, goodUp) {
   const dir = diff > 1e-9 ? 'up' : diff < -1e-9 ? 'down' : 'same';
@@ -2040,446 +2038,160 @@ function tile(label, value, unit, delta, note) {
     el('div', { class: 'tile-delta' }, delta || null, delta ? ' ' : null, note || ''));
 }
 function monthWindow(ym, n) { const out = []; for (let i = n - 1; i >= 0; i--) out.push(addMonths(ym, -i)); return out; }
-/* 3개월 날짜별 그래프의 가로축: 칸 하나가 하루, 달이 바뀌는 곳에 구분선, 눈금은 달 이름과 15일 */
-function threeMonths(ym) {
-  const months = monthWindow(ym, 3), d0 = months[0] + '-01', d1 = ym + '-' + pad2(daysInMonth(ym)), xt = [], seps = [];
-  months.forEach((mm, k) => {
-    const i = dayDiff(mm + '-01', d0);
-    if (k) seps.push(i);
-    xt.push({ i, text: +mm.slice(5) + '월', sub: k === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '' }, { i: i + 14, text: '15', minor: true });
-  });
-  const label = fmtYm(months[0]) + ' ~ ' + (months[0].slice(0, 4) === ym.slice(0, 4) ? +ym.slice(5) + '월' : fmtYm(ym));
-  return { months, label, slots: dayDiff(d1, d0) + 1, xt, seps, has: (date) => date >= d0 && date <= d1, at: (date) => dayDiff(date, d0) };
-}
-/* 비교 기준: 지난 달이면 전월 전체, 진행 중인 이번 달이면 전월의 같은 날짜까지 */
-function compareBase(ym) {
-  const today = todayStr(), prevYm = addMonths(ym, -1), full = idx.months.get(prevYm) || null;
-  if (ym !== ymOf(today)) return { partial: false, cut: 0, base: full, full, label: '전월 대비', none: '전월 기록 없음' };
-  const cut = +today.slice(8), base = { vol: 0, days: 0, sets: 0, ex: new Map(), adays: 0, cmin: 0, cdays: 0 };
-  for (const d of idx.days) {
-    if (ymOf(d.date) !== prevYm || +d.date.slice(8) > cut) continue;
-    base.adays++;
-    if (d.entries.length) { base.vol = round2(base.vol + d.vol); base.days++; base.sets += d.sets; }
-    if (d.cmin) { base.cmin += d.cmin; base.cdays++; }
-    for (const e of d.entries) { const x = base.ex.get(e.name) || { vol: 0 }; x.vol = round2(x.vol + e.vol); base.ex.set(e.name, x); }
-  }
-  return { partial: true, cut, base: base.adays ? base : null, full, label: '전월 1~' + cut + '일 대비', none: full ? '전월 1~' + cut + '일 기록 없음' : '전월 기록 없음' };
-}
+const spanLabel = (a, b) => (a === b ? fmtYm(a) : fmtYm(a) + ' ~ ' + (a.slice(0, 4) === b.slice(0, 4) ? +b.slice(5) + '월' : fmtYm(b)));
+const shortDate = (date) => +date.slice(5, 7) + '/' + +date.slice(8);
+const mondayOf = (date) => addDays(date, -((parseYmd(date).dt.getDay() + 6) % 7));
 function goLog(date) { setDate(date); location.hash = '#log'; showTab('log'); window.scrollTo(0, 0); }
 
 function renderStats() {
-  const ym = stats.ym;
+  const ym = stats.ym, now = ymOf(todayStr());
   $('st-month').textContent = fmtYm(ym);
-  const lastYm = idx.days.length ? ymOf(idx.days[idx.days.length - 1].date) : ymOf(todayStr());
-  $('st-next').disabled = ym >= (lastYm > ymOf(todayStr()) ? lastYm : ymOf(todayStr()));
+  const lastYm = idx.days.length ? ymOf(idx.days[idx.days.length - 1].date) : now;
+  $('st-next').disabled = ym >= (lastYm > now ? lastYm : now);
   $('st-mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === stats.mode)));
   // 부위 단추: 기록이 있는 부위만
   const counts = new Map();
   for (const e of idx.exList) { const p = exPart(e.name); counts.set(p, (counts.get(p) || 0) + 1); }
   if (stats.part !== 'all' && !counts.has(stats.part) && store.hasData) stats.part = 'all';
   partButtons($('st-part'), [{ key: 'all', text: '전체' }].concat(PARTS.filter((p) => counts.has(p) || p === stats.part).map((p) => ({ key: p, text: p, count: counts.get(p) || 0 }))), stats.part, pickStatsPart, '부위');
-  const full = idx, cmpFull = compareBase(ym);
-  renderCounts(ym, cmpFull);
-  renderPartStats(ym);
-  if (stats.part !== 'all') idx = partIndex(stats.part);
-  try { renderStrength(ym, full, cmpFull); } finally { idx = full; }
-  renderCardioStats(ym);
-}
-/* 운동 횟수: 하루에 한 번이라도 하면 1회. 고른 달의 주(월~일)마다 전체·부위별 횟수, 고른 주는 종목별 횟수까지.
-   달이 걸친 주는 다른 달 날짜도 함께 센다(그 주에 실제로 한 횟수). 맨 아래 줄은 그 달 날짜만 */
-const mondayOf = (date) => addDays(date, -((parseYmd(date).dt.getDay() + 6) % 7));
-function countDays(test) {
-  const out = { days: [], parts: new Map(), ex: new Map(), cardio: new Map(), cdays: 0 };
-  const add = (map, key, date, n) => { let x = map.get(key); if (!x) map.set(key, x = { dates: new Set(), n: 0 }); x.dates.add(date); x.n += n; };
-  for (const d of idx.days) {
-    if (!test(d.date)) continue;
-    out.days.push(d.date);
-    for (const e of d.entries) { add(out.parts, exPart(e.name), d.date, e.sets.length); add(out.ex, e.name, d.date, e.sets.length); }
-    if (d.cardio.length) out.cdays++;
-    for (const c of d.cardio) add(out.cardio, c.name, d.date, c.min);
-  }
-  return out;
-}
-function renderCounts(ym, cmp) {
-  const today = todayStr(), cur = ym === ymOf(today), first = ym + '-01', last = ym + '-' + pad2(daysInMonth(ym)), mon = +ym.slice(5) + '월';
-  const month = countDays((d) => ymOf(d) === ym), facts = clear($('cnt-facts')), tb = clear($('tb-weeks')), tw = clear($('tb-week'));
-  const fact = (dt, dd, note) => facts.append(el('div', null, el('dt', { text: dt }), el('dd', null, dd, note ? el('small', { text: note }) : null)));
-  $('cnt-title').textContent = fmtYm(ym) + ' 운동 횟수';
-  $('cnt-sub').textContent = '하루에 한 번이라도 하면 1회 · 한 주는 월요일부터 일요일까지 · 주를 누르면 그 주의 부위별·종목별 횟수';
-  const weeks = [];
-  for (let w = mondayOf(first); w <= last; w = addDays(w, 7)) {
-    const end = addDays(w, 6), x = countDays((d) => d >= w && d <= end);
-    if (w <= today || x.days.length) weeks.push({ w, end, x });
-  }
-  // 한 주 평균: 그 달에 지난 날수로 나눈다(기록을 시작한 달은 시작한 날부터, 이번 달은 오늘까지)
-  const from = idx.days.length && idx.days[0].date > first ? idx.days[0].date : first, to = cur ? today : last, span = dayDiff(to, from) + 1;
-  fact(mon + ' 운동', month.days.length + '회', cmp.base ? '전월' + (cmp.partial ? ' 1~' + cmp.cut + '일' : '') + ' ' + cmp.base.adays + '회' : cmp.none);
-  fact('한 주 평균', month.days.length && span >= 7 ? nf1.format(month.days.length / span * 7) + '회' : '–', span < 7 ? '일주일이 지나면 나옵니다' : null);
-  if (cur) {
-    const m0 = mondayOf(today), cnt = (a) => countDays((d) => d >= a && d <= addDays(a, 6)).days.length;
-    fact('이번 주', cnt(m0) + '회', '지난주 ' + cnt(addDays(m0, -7)) + '회');
-  }
-  const has = weeks.filter((k) => k.x.days.length);
-  $('wk-detail').hidden = !has.length;
-  if (!has.length) { tb.append(el('p', { class: 'empty', text: '이 달에는 운동 기록이 없습니다.' })); return; }
-  const sel = weeks.find((k) => k.w === stats.wk) || has[has.length - 1];
-  const parts = PARTS.filter((p) => weeks.some((k) => k.x.parts.has(p))), cardio = weeks.some((k) => k.x.cdays);
-  const range = (k) => +k.w.slice(5, 7) + '/' + +k.w.slice(8) + '~' + +k.end.slice(5, 7) + '/' + +k.end.slice(8);
-  const cell = (n, cls) => el('td', { class: 'num' + (n ? cls || '' : ' zero'), text: n ? String(n) : '–' });
-  const pick = (k) => { stats.wk = k.w; renderCounts(ym, cmp); };
-  const body = el('tbody');
-  for (const k of weeks) {
-    const other = k.x.days.filter((d) => ymOf(d) !== ym);
-    body.append(el('tr', { class: k === sel ? 'on' : null, onclick: () => pick(k) },
-      el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', 'aria-pressed': String(k === sel), title: '이 주의 부위별·종목별 횟수 보기' }, range(k)),
-        other.length ? el('span', { class: 'cell-delta zero', text: +other[0].slice(5, 7) + '월 ' + other.length + '회 포함' }) : null),
-      cell(k.x.days.length, ' tot'), parts.map((p) => { const x = k.x.parts.get(p); return cell(x ? x.dates.size : 0); }), cardio ? cell(k.x.cdays) : null));
-  }
-  tb.append(el('table', { class: 'tbl weeks' },
-    el('caption', { class: 'vh', text: fmtYm(ym) + ' 주별 운동 횟수와 부위별 횟수' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '주' }), el('th', { scope: 'col', class: 'num', text: '운동' }), parts.map((p) => el('th', { scope: 'col', class: 'num', text: p })), cardio ? el('th', { scope: 'col', class: 'num', text: '유산소' }) : null)),
-    body,
-    el('tfoot', null, el('tr', null, el('th', { scope: 'row', class: 'nw', text: mon + ' 전체' }), cell(month.days.length), parts.map((p) => { const x = month.parts.get(p); return cell(x ? x.dates.size : 0); }), cardio ? cell(month.cdays) : null))));
-
-  const x = sel.x;
-  $('wk-title').textContent = fmtDate(sel.w, { wd: 'none' }) + ' ~ ' + fmtDate(sel.end, { wd: 'none' }) + ' · ' + x.days.length + '회' + (x.days.length ? ' (' + x.days.map((d) => WD[parseYmd(d).dt.getDay()]).join('·') + ')' : '');
-  if (!x.days.length) { tw.append(el('p', { class: 'empty', text: '이 주에는 운동 기록이 없습니다.' })); return; }
-  const byCount = (a, b) => b[1].dates.size - a[1].dates.size || b[1].n - a[1].n;
-  const line = (name, v, unit, act) => el('tr', { class: 'sub-row' }, el('th', { scope: 'row' }, act ? el('button', { type: 'button', class: 'linkbtn', title: '이 종목 최근 30회 보기', onclick: act }, name) : name), el('td', { class: 'num', text: v.dates.size + '회' }), el('td', { class: 'num', text: nf0.format(v.n) + unit }));
-  const groups = PARTS.filter((p) => x.parts.has(p)).map((p) => [p, x.parts.get(p)]).sort(byCount).map(([p, v]) => el('tbody', null,
-    el('tr', { class: 'grp' }, el('th', { scope: 'rowgroup', text: p }), el('td', { class: 'num', text: v.dates.size + '회' }), el('td', { class: 'num', text: nf0.format(v.n) + '세트' })),
-    [...x.ex].filter(([n]) => exPart(n) === p).sort(byCount).map(([n, e]) => line(n, e, '세트', () => showExercise(n)))));
-  if (x.cdays) groups.push(el('tbody', null,
-    el('tr', { class: 'grp' }, el('th', { scope: 'rowgroup', text: '유산소' }), el('td', { class: 'num', text: x.cdays + '회' }), el('td', { class: 'num', text: nf0.format([...x.cardio.values()].reduce((t, v) => t + v.n, 0)) + '분' })),
-    [...x.cardio].sort(byCount).map(([n, v]) => line(n, v, '분', null))));
-  tw.append(el('table', { class: 'tbl grouped' },
-    el('caption', { class: 'vh', text: '고른 주의 부위별·종목별 횟수' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '부위 · 종목' }), el('th', { scope: 'col', class: 'num', text: '횟수' }), el('th', { scope: 'col', class: 'num', text: '세트' }))),
-    groups));
-}
-/* 종목을 골라 최근 30회 그래프로 이동(다른 부위로 걸러 보던 중이면 전체로) */
-function showExercise(name) {
-  if (stats.part !== 'all' && exPart(name) !== stats.part) { stats.part = prefs.stPart = 'all'; savePrefs(); }
-  stats.ex = name; $('ex-rename').hidden = true; hideTip(); renderStats();
-  $('rc-card').scrollIntoView({ block: 'center' });
+  const full = idx;
+  if (stats.part !== 'all') idx = partIndex(stats.part);   // 부위를 고르면 그 부위 기록만 남긴 묶음으로 그린다
+  try { renderSummary(ym, full); renderExercise(ym); renderTrend(ym); } finally { idx = full; }
 }
 function pickStatsPart(p) {
   stats.part = prefs.stPart = stats.part === p && p !== 'all' ? 'all' : p; savePrefs();
   $('ex-rename').hidden = true; hideTip(); renderStats();
 }
-/* 근력 통계(타일·총중량·종목별). 부위를 고르면 idx 가 그 부위 묶음으로 바뀐 채 불린다 */
-function renderStrength(ym, full, cmpFull) {
-  const cur = idx.months.get(ym), cmp = compareBase(ym), prev = cmp.base;
-  if (!stats.ex || (store.hasData && !idx.byEx.has(stats.ex))) {
-    stats.ex = cur && cur.ex.size ? [...cur.ex.values()].reduce((a, b) => (b.vol > a.vol ? b : a)).name : (idx.exList[0] ? idx.exList[0].name : null);
-  }
-  const names = idx.exList.map((e) => e.name).sort((a, b) => a.localeCompare(b, 'ko')), sel = $('st-ex'), sig = names.join('\n');
-  if (sel.dataset.sig !== sig) { clear(sel); for (const n of names) sel.append(el('option', { value: n, text: n })); sel.dataset.sig = sig; }
-  if (stats.ex && idx.byEx.has(stats.ex)) sel.value = stats.ex;
-  sel.disabled = !names.length;
-
-  const tiles = clear($('st-tiles'));
-  const note = cur && prev ? cmp.label : cur ? cmp.none : '기록 없음';
-  const volDelta = cur && prev ? pctDelta(cur.vol, prev.vol, true) : null;
-  const fc = full.months.get(ym), fp = cmpFull.base, fnote = fc && fp ? cmpFull.label : fc ? cmpFull.none : '기록 없음';
-  tiles.append(
-    tile(PL() + '총중량', cur ? fmtVol(cur.vol) : '0', 'kg', volDelta, cur && prev && !volDelta ? '전월 근력 기록 없음' : note),
-    tile(stats.part === 'all' ? '운동한 날' : PL() + '운동한 날', cur ? String(cur.adays) : '0', '일', cur && prev ? absDelta(cur.adays, prev.adays, '일', true) : null, note),
-    tile(PL() + '세트', cur ? nf0.format(cur.sets) : '0', '세트', cur && prev ? absDelta(cur.sets, prev.sets, '세트', true) : null, note),
-    tile('유산소 시간', fc ? nf0.format(fc.cmin) : '0', '분', fc && fp ? absDelta(fc.cmin, fp.cmin, '분', true) : null, fnote));
-  renderVolume(ym);
-  renderExTable(ym, cur, cmp);
-  renderExDetail(ym);
+function pickStatsMonth(ym) {
+  stats.ym = ym;
+  if (stats.wk !== 'month') stats.wk = null;   // 고른 주는 그 달에서만
+  hideTip(); renderStats();
 }
-/* 부위별 총중량: 고른 기간에 부위마다 운동한 날·세트·총중량과 비중. 3개월은 막대를 합계 대신 날짜별로 그린다 */
-function partAgg(test) {
-  const out = new Map();
+
+/* ── ① 주별 운동 요약 ──
+   위 칸에서 그 달 전체나 한 주를 고르면 표가 부위마다 한 종목(횟수·세트·총중량)과 안 한 종목(마지막으로 한 날)을 보여 준다.
+   횟수는 하루에 한 번이라도 하면 1회. 한 주는 월~일이고, 달이 걸친 주는 다른 달 날짜도 함께 센다.
+   안 한 종목은 지금까지 한 번이라도 기록한 종목 가운데 그 기간에 없는 것 */
+const CARDIO = '유산소';
+function tally(from, to) {
+  const out = { days: [], sets: 0, vol: 0, groups: new Map(), items: new Map() };
+  const add = (map, key, date, sets, amount) => {
+    let x = map.get(key);
+    if (!x) map.set(key, x = { dates: new Set(), sets: 0, sum: 0 });
+    x.dates.add(date); x.sets += sets; x.sum = round2(x.sum + amount);
+  };
   for (const d of idx.days) {
-    if (!test(d.date)) continue;
-    for (const e of d.entries) {
-      const p = exPart(e.name);
-      let x = out.get(p);
-      if (!x) out.set(p, x = { part: p, dates: new Set(), sets: 0, vol: 0, ex: new Set() });
-      x.dates.add(d.date); x.sets += e.sets.length; x.vol = round2(x.vol + e.vol); x.ex.add(e.name);
-    }
+    if (d.date < from || d.date > to) continue;
+    out.days.push(d.date); out.sets += d.sets; out.vol = round2(out.vol + d.vol);
+    for (const e of d.entries) { const p = exPart(e.name); add(out.groups, p, d.date, e.sets.length, e.vol); add(out.items, p + '|' + e.name, d.date, e.sets.length, e.vol); }
+    for (const c of d.cardio) { add(out.groups, CARDIO, d.date, 0, c.min); add(out.items, CARDIO + '|' + c.name, d.date, 0, c.min); }
   }
   return out;
 }
-function renderPartStats(ym) {
-  const host = $('ch-part'), tb = clear($('tb-part'));
-  let test, label, prevTest = null, prevLabel = '';
-  if (stats.mode === 'day') {
-    test = (date) => ymOf(date) === ym; label = fmtYm(ym);
-    const pym = addMonths(ym, -1), today = todayStr();
-    if (ym === ymOf(today)) { const cut = +today.slice(8); prevTest = (date) => ymOf(date) === pym && +date.slice(8) <= cut; prevLabel = '전월 1~' + cut + '일 대비'; }
-    else { prevTest = (date) => ymOf(date) === pym; prevLabel = '전월 대비'; }
-  } else if (stats.mode === '3m') { const sp = threeMonths(ym); test = sp.has; label = sp.label; }
-  else { const win = monthWindow(ym, 12); test = (date) => win.includes(ymOf(date)); label = fmtYm(win[0]) + ' ~ ' + fmtYm(ym); }
-  const agg = partAgg(test), prevAgg = prevTest ? partAgg(prevTest) : null;
-  const rows = PARTS.map((p) => agg.get(p)).filter(Boolean);
-  const totVol = rows.reduce((t, x) => t + x.vol, 0), totSets = rows.reduce((t, x) => t + x.sets, 0);
-  const three = stats.mode === '3m', strips = clear($('ch-part-days'));
-  $('pt-title').textContent = three ? '날짜별 ' + (PL() || '부위별 ') + '총중량' : '부위별 총중량';
-  $('pt-sub').textContent = label + (three ? ' · 막대 하나가 하루' : '') + ' · 부위를 누르면 그 부위만 걸러 봅니다' + (prevAgg ? ' · 증감은 ' + prevLabel : '');
-  const daily = three && rows.length > 0;
-  host.hidden = daily; strips.hidden = !daily;
-  if (daily) { clear(host); host._cfg = null; renderPartDays(strips, ym, rows); }
-  else drawChart(host, { type: 'bar', slots: PARTS.length, unit: 'kg', height: 170, aria: label + ' 부위별 총중량 막대그래프', empty: '이 기간에는 근력 운동 기록이 없습니다.',
-    pts: PARTS.map((p, i) => { const x = agg.get(p); return x && x.vol > 0 ? { i, v: x.vol, emph: stats.part === p, tip: { title: p, value: fmtVol(x.vol) + ' kg', rows: [['운동한 날', x.dates.size + '일'], ['세트', nf0.format(x.sets) + '세트'], ['종목', [...x.ex].join(', '), 'long']] } } : null; }).filter(Boolean),
-    xt: PARTS.map((p, i) => ({ i, text: p, strong: stats.part === p })) });
-  if (!rows.length) return;
-  const body = el('tbody');
-  for (const x of rows) {
-    const share = totVol > 0 ? x.vol / totVol : totSets ? x.sets / totSets : 0, pv = prevAgg ? prevAgg.get(x.part) : null;
-    body.append(el('tr', { class: x.part === stats.part ? 'on' : null },
-      el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', title: x.part + ' 종목만 보기', onclick: () => { pickStatsPart(x.part); $('st-part').scrollIntoView({ block: 'nearest' }); } }, x.part)),
-      el('td', { class: 'num', text: x.dates.size + '일' }), el('td', { class: 'num', text: nf0.format(x.sets) }),
-      el('td', { class: 'num' }, fmtVol(x.vol), pv ? el('span', { class: 'cell-delta' }, pctDelta(x.vol, pv.vol, true)) : null),
-      el('td', { class: 'num nw' }, el('span', { class: 'sharebar', style: 'width:' + Math.max(2, Math.round(share * 60)) + 'px', 'aria-hidden': 'true' }), nf0.format(Math.round(share * 100)) + '%')));
+/* 고를 수 있는 기간: 그 달 전체와 그 달에 걸친 주. 첫 기록 전의 주와 아직 오지 않은 주는 뺀다. prev 는 견줄 앞 기간(진행 중이면 같은 날수만큼) */
+function summaryRanges(ym, full) {
+  const today = todayStr(), mon = +ym.slice(5) + '월', first = ym + '-01', last = ym + '-' + pad2(daysInMonth(ym));
+  const begin = full.days.length ? full.days[0].date : today, busy = (a, b) => full.days.some((d) => d.date >= a && d.date <= b);
+  const pym = addMonths(ym, -1), running = ym === ymOf(today), cut = running ? today.slice(8) : '31';
+  const out = [{ key: 'month', from: first, to: last, name: mon + ' 전체', at: mon + '에', top: mon + ' 전체', busy: busy(first, last), prev: { from: pym + '-01', to: pym + '-' + cut, name: running ? '전월 1~' + +cut + '일' : '전월' } }];
+  for (let w = mondayOf(first); w <= last; w = addDays(w, 7)) {
+    const end = addDays(w, 6), n = dayDiff(today, w), has = busy(w, end), text = shortDate(w) + '~' + shortDate(end);
+    if (end < begin || (n < 0 && !has)) continue;
+    const nick = n >= 0 && n < 7 ? '이번 주' : n >= 7 && n < 14 ? '지난주' : '', k = n >= 0 && n < 6 ? n : 6, p = addDays(w, -7);
+    out.push({ key: w, from: w, to: end, name: nick || text, at: (nick || text) + '에', top: text, nick, busy: has,
+      prev: { from: p, to: addDays(p, k), name: (nick === '이번 주' ? '지난주' : '그 전주') + (k === 6 ? '' : k ? ' 월~' + WD[k + 1] : ' 월요일') } });
   }
-  tb.append(el('table', { class: 'tbl' },
-    el('caption', { class: 'vh', text: label + ' 부위별 운동한 날, 세트, 총중량, 비중' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '부위' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: totVol > 0 ? '총중량 비중' : '세트 비중' }))),
-    body));
+  return out;
 }
-/* 3개월 날짜별 그래프: 전체면 부위마다 한 줄씩(세로축을 맞춰 서로 견줄 수 있게), 부위를 고르면 그 부위만 크게 */
-function renderPartDays(box, ym, rows) {
-  const sp = threeMonths(ym), one = rows.find((x) => x.part === stats.part), show = one ? [one] : rows, byPart = new Map(show.map((x) => [x.part, []]));
-  for (const d of idx.days) {
-    if (!sp.has(d.date)) continue;
-    const day = new Map();
-    for (const e of d.entries) {
-      const p = exPart(e.name);
-      if (!byPart.has(p)) continue;
-      const x = day.get(p) || { vol: 0, sets: 0, list: [] };
-      x.vol = round2(x.vol + e.vol); x.sets += e.sets.length; x.list.push([e.name, fmtVol(e.vol) + ' kg']); day.set(p, x);
+function agoText(date) {
+  const n = dayDiff(todayStr(), date);
+  return n > 1 ? nf0.format(n) + '일 전' : n === 1 ? '어제' : n === 0 ? '오늘' : shortDate(date);
+}
+function renderSummary(ym, full) {
+  const ranges = summaryRanges(ym, full), strip = $('sum-weeks'), box = clear($('sum-table')), line = clear($('sum-line')), diff = clear($('sum-diff'));
+  // 따로 고르지 않았으면 이번 달은 가장 최근에 운동한 주, 지난 달은 그 달 전체
+  const sel = ranges.find((r) => r.key === stats.wk) || (ym === ymOf(todayStr()) && ranges.slice(1).reverse().find((r) => r.busy)) || ranges[0];
+  const x = tally(sel.from, sel.to), focused = strip.contains(document.activeElement);
+  $('sum-title').textContent = PL() + '주별 운동 요약';
+  clear(strip);
+  for (const r of ranges) {
+    const n = (r === sel ? x : tally(r.from, r.to)).days.length;
+    let note = r.nick || '';
+    if (r.key === 'month' && n) {   // 한 주 평균: 그 달에 지난 날수로 나눈다(기록을 시작한 달은 시작한 날부터, 이번 달은 오늘까지)
+      const a = full.days[0].date > r.from ? full.days[0].date : r.from, b = todayStr() < r.to ? todayStr() : r.to, span = dayDiff(b, a) + 1;
+      if (span >= 7) note = '주 평균 ' + nf1.format(n / span * 7) + '회';
     }
-    for (const [p, x] of day) byPart.get(p).push({ i: sp.at(d.date), v: x.vol, tip: { title: fmtDate(d.date) + ' · ' + p, value: fmtVol(x.vol) + ' kg', rows: [['세트', x.sets + '세트']].concat(x.list) } });
+    strip.append(el('button', { type: 'button', class: 'wk', 'aria-pressed': String(r === sel), onclick: () => { stats.wk = r.key; hideTip(); renderStats(); } },
+      el('span', { class: 'wk-r', text: r.top }), el('span', { class: 'wk-n', text: n + '회' }), el('span', { class: 'wk-s', text: note })));
   }
-  const max = Math.max(...[...byPart.values()].flat().map((q) => q.v));
-  for (const x of show) {
-    const host = el('div', { class: 'chart' });
-    box.append(el('figure', null,
-      el('figcaption', null, one ? x.part : el('button', { type: 'button', class: 'linkbtn', title: x.part + ' 종목만 보기', onclick: () => pickStatsPart(x.part) }, x.part), el('small', { text: '운동한 날 ' + x.dates.size + '일' })), host));
-    drawChart(host, { type: 'bar', slots: sp.slots, unit: 'kg', height: one ? 220 : 124, max, xt: one ? sp.xt : sp.xt.map((t) => ({ i: t.i, text: t.text, minor: t.minor })), seps: sp.seps, aria: sp.label + ' 날짜별 ' + x.part + ' 총중량 막대그래프', empty: '이 기간에는 ' + x.part + ' 기록이 없습니다.', pts: byPart.get(x.part) });
-  }
-}
-function renderCardioStats(ym) {
-  const host = $('ch-cardio'), tb = clearList('tb-cardio'), m = idx.months.get(ym), num = (v) => nf0.format(v);
-  if (stats.mode === 'day') {
-    const n = daysInMonth(ym), list = idx.days.filter((d) => ymOf(d.date) === ym && d.cmin);
-    $('cd-title').textContent = '날짜별 유산소 시간';
-    $('cd-sub').textContent = fmtYm(ym) + (list.length ? ' · 모두 ' + fmtDur(m.cmin) + ', ' + m.cdays + '일' : '');
-    drawChart(host, { type: 'bar', slots: n, unit: '분', fmt: num, height: 180, aria: fmtYm(ym) + ' 날짜별 유산소 시간 막대그래프', empty: '이 달에는 유산소 기록이 없습니다.',
-      pts: list.map((d) => ({ i: +d.date.slice(8) - 1, v: d.cmin, tip: { title: fmtDate(d.date), value: fmtDur(d.cmin), rows: d.cardio.map((c) => [c.name, fmtMin(c.min)]) } })),
-      xt: [1, 5, 10, 15, 20, 25, n >= 30 ? 30 : n].map((d) => ({ i: d - 1, text: String(d) })) });
-    if (!list.length) return;
-    cardioDayTable(tb, list, fmtYm(ym));
-    if (m.cex.size > 1) {
-      const body = el('tbody');
-      for (const x of [...m.cex.values()].sort((a, b) => b.min - a.min)) body.append(el('tr', null, el('th', { scope: 'row', text: x.name }), el('td', { class: 'num', text: x.days + '일' }), el('td', { class: 'num', text: num(x.min) })));
-      tb.append(el('table', { class: 'tbl', style: 'margin-top:14px' },
-        el('caption', { class: 'vh', text: fmtYm(ym) + ' 유산소 종목별 합계' }),
-        el('thead', null, el('tr', null, el('th', { scope: 'col', text: '종목별 합계' }), el('th', { scope: 'col', class: 'num', text: '한 날' }), el('th', { scope: 'col', class: 'num', text: '시간 (분)' }))),
-        body));
-    }
-  } else if (stats.mode === '3m') {
-    const sp = threeMonths(ym), list = idx.days.filter((d) => sp.has(d.date) && d.cmin), tot = list.reduce((a, d) => a + d.cmin, 0);
-    $('cd-title').textContent = '날짜별 유산소 시간';
-    $('cd-sub').textContent = sp.label + (list.length ? ' · 모두 ' + fmtDur(tot) + ', ' + list.length + '일' : '');
-    drawChart(host, { type: 'bar', slots: sp.slots, unit: '분', fmt: num, height: 180, xt: sp.xt, seps: sp.seps, aria: sp.label + ' 날짜별 유산소 시간 막대그래프', empty: '이 기간에는 유산소 기록이 없습니다.',
-      pts: list.map((d) => ({ i: sp.at(d.date), v: d.cmin, tip: { title: fmtDate(d.date), value: fmtDur(d.cmin), rows: d.cardio.map((c) => [c.name, fmtMin(c.min)]) } })) });
-    cardioDayTable(tb, list.slice().reverse(), sp.label);
-  } else {
-    const win = monthWindow(ym, 12), running = ymOf(todayStr());
-    $('cd-title').textContent = '월별 유산소 시간';
-    $('cd-sub').textContent = fmtYm(win[0]) + ' ~ ' + fmtYm(ym) + (win.includes(running) ? ' · ' + +running.slice(5) + '월은 오늘까지의 합계' : '');
-    drawChart(host, { type: 'bar', slots: 12, unit: '분', fmt: num, height: 180, aria: '최근 12개월 월별 유산소 시간 막대그래프', empty: '이 기간에는 유산소 기록이 없습니다.',
-      pts: win.map((mm, i) => { const a = idx.months.get(mm); return a && a.cmin ? { i, v: a.cmin, emph: mm === ym, tip: { title: fmtYm(mm), value: fmtDur(a.cmin), rows: [['유산소 한 날', a.cdays + '일']] } } : null; }).filter(Boolean),
-      xt: win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym })) });
-    cardioMonthTable(tb, win, ym);
-  }
-}
-/* 날짜별 유산소 표: 1개월은 날짜순, 3개월은 최근 날짜부터(길어서 칸 안에서 넘겨 봄) */
-function cardioDayTable(tb, list, label) {
-  if (!list.length) return;
-  const num = (v) => nf0.format(v);
-  if (stats.mode === '3m') longList(tb, label + ' 날짜별 유산소 시간');
-  tb.append(el('table', { class: 'tbl grouped' },
-    el('caption', { class: 'vh', text: label + ' 날짜별 유산소 시간' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '날짜 · 종목' }), el('th', { scope: 'col', class: 'num', text: '시간 (분)' }))),
-    list.map((d) => el('tbody', null,
-      el('tr', { class: 'grp' }, el('th', { scope: 'rowgroup' }, el('button', { type: 'button', class: 'linkbtn', title: '이 날 기록 열기', onclick: () => goLog(d.date) }, fmtDate(d.date))), el('td', { class: 'num', text: num(d.cmin) })),
-      d.cardio.map((c) => el('tr', { class: 'sub-row' }, el('th', { scope: 'row', text: c.name }), el('td', { class: 'num', text: num(c.min) }))))),
-    el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '합계 · ' + list.length + '일' }), el('td', { class: 'num', text: num(list.reduce((t, d) => t + d.cmin, 0)) })))));
-}
-/* 긴 날짜별 목록: 칸 안에서 넘겨 보게 하고 키보드로도 넘길 수 있게. clearList 는 비우면서 되돌린다 */
-function longList(tb, label) { tb.classList.add('long'); tb.tabIndex = 0; tb.setAttribute('role', 'region'); tb.setAttribute('aria-label', label); }
-function clearList(id) { const tb = clear($(id)); tb.classList.remove('long'); tb.scrollTop = 0; for (const a of ['tabindex', 'role', 'aria-label']) tb.removeAttribute(a); return tb; }
-/* 월별 유산소 표(12개월): 고른 달 줄을 칠한다 */
-function cardioMonthTable(tb, win, ym) {
-  const running = ymOf(todayStr()), num = (v) => nf0.format(v);
-  const rows = win.filter((mm) => { const a = idx.months.get(mm); return a && a.cmin; });
-  if (!rows.length) return;
-  const body = el('tbody');
-  for (const mm of rows) {
-    const a = idx.months.get(mm), p = idx.months.get(addMonths(mm, -1));
-    body.append(el('tr', { class: mm === ym ? 'on' : null },
-      el('th', { scope: 'row', class: 'nw', text: fmtYm(mm) }), el('td', { class: 'num', text: a.cdays + '일' }), el('td', { class: 'num', text: num(a.cmin) }),
-      el('td', { class: 'num' }, mm === running ? '진행 중' : p && p.cmin ? absDelta(a.cmin, p.cmin, '분', true) : '–')));
-  }
-  tb.append(el('table', { class: 'tbl' },
-    el('caption', { class: 'vh', text: '월별 유산소 시간' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '유산소 한 날' }), el('th', { scope: 'col', class: 'num', text: '시간 (분)' }), el('th', { scope: 'col', class: 'num', text: '전월 대비' }))),
-    body));
-}
-function renderVolume(ym) {
-  const host = $('ch-vol'), tb = clearList('tb-vol');
-  host.hidden = stats.mode === '3m' && stats.part !== 'all';   // 부위를 고른 3개월은 위 카드에 같은 그래프가 크게 있으므로 목록만
-  if (stats.mode === 'day') {
-    const n = daysInMonth(ym), list = idx.days.filter((d) => ymOf(d.date) === ym && d.entries.length);
-    $('vol-title').textContent = '날짜별 ' + PL() + '총중량';
-    $('vol-sub').textContent = fmtYm(ym) + ' · 그날 한 ' + (PL() || '모든 ') + '종목의 중량 × 회수를 더한 값';
-    drawChart(host, { type: 'bar', slots: n, unit: 'kg', aria: fmtYm(ym) + ' 날짜별 ' + PL() + '총중량 막대그래프', empty: '이 달에는 ' + PL() + '운동 기록이 없습니다.',
-      pts: list.map((d) => ({ i: +d.date.slice(8) - 1, v: d.vol, tip: { title: fmtDate(d.date), value: fmtVol(d.vol) + ' kg', rows: d.entries.map((e) => [e.name, fmtVol(e.vol) + ' kg']) } })),
-      xt: [1, 5, 10, 15, 20, 25, n >= 30 ? 30 : n].map((d) => ({ i: d - 1, text: String(d) })) });
-    volDayTable(tb, list, fmtYm(ym));
-  } else if (stats.mode === '3m') {
-    const sp = threeMonths(ym), list = idx.days.filter((d) => sp.has(d.date) && d.entries.length);
-    $('vol-title').textContent = '날짜별 ' + PL() + '총중량';
-    $('vol-sub').textContent = sp.label + ' · 그날 한 ' + (PL() || '모든 ') + '종목의 중량 × 회수를 더한 값';
-    if (host.hidden) { clear(host); host._cfg = null; $('vol-title').textContent = '날짜별 ' + PL() + '기록'; }
-    else drawChart(host, { type: 'bar', slots: sp.slots, unit: 'kg', xt: sp.xt, seps: sp.seps, aria: sp.label + ' 날짜별 ' + PL() + '총중량 막대그래프', empty: '이 기간에는 ' + PL() + '운동 기록이 없습니다.',
-      pts: list.map((d) => ({ i: sp.at(d.date), v: d.vol, tip: { title: fmtDate(d.date), value: fmtVol(d.vol) + ' kg', rows: d.entries.map((e) => [e.name, fmtVol(e.vol) + ' kg']) } })) });
-    volDayTable(tb, list.slice().reverse(), sp.label);
-    if (host.hidden && !list.length) tb.append(el('p', { class: 'empty', text: '이 기간에는 ' + PL() + '운동 기록이 없습니다.' }));
-  } else {
-    const win = monthWindow(ym, 12);
-    $('vol-title').textContent = '월별 ' + PL() + '총중량';
-    const running = ymOf(todayStr());
-    $('vol-sub').textContent = fmtYm(win[0]) + ' ~ ' + fmtYm(ym) + ' · 파란 막대가 고른 달' + (win.includes(running) ? ' · ' + +running.slice(5) + '월은 오늘까지의 합계' : '');
-    drawChart(host, { type: 'bar', slots: 12, unit: 'kg', aria: '최근 12개월 월별 ' + PL() + '총중량 막대그래프', empty: '이 기간에는 ' + PL() + '운동 기록이 없습니다.',
-      pts: win.map((mm, i) => { const a = idx.months.get(mm); return a && a.days ? { i, v: a.vol, emph: mm === ym, tip: { title: fmtYm(mm), value: fmtVol(a.vol) + ' kg', rows: [['운동한 날', a.days + '일'], ['세트', nf0.format(a.sets) + '세트']] } } : null; }).filter(Boolean),
-      xt: win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym })) });
-    volMonthTable(tb, win, ym);
-  }
-}
-/* 날짜별 총중량 표: 1개월은 날짜순, 3개월은 최근 날짜부터(길어서 칸 안에서 넘겨 봄) */
-function volDayTable(tb, list, label) {
-  if (!list.length) return;
-  if (stats.mode === '3m') longList(tb, label + ' 날짜별 기록');
-  tb.append(el('table', { class: 'tbl grouped' },
-    el('caption', { class: 'vh', text: label + ' 날짜별 합계' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '날짜 · 종목' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
-    list.map((d) => el('tbody', null,
-      el('tr', { class: 'grp' },
-        el('th', { scope: 'rowgroup' }, el('button', { type: 'button', class: 'linkbtn', title: '이 날 기록 열기', onclick: () => goLog(d.date) }, fmtDate(d.date))),
-        el('td', { class: 'num', text: String(d.sets) }), el('td', { class: 'num', text: fmtVol(d.vol) })),
-      d.entries.map((e) => el('tr', { class: 'sub-row' }, el('th', { scope: 'row', text: e.name }), el('td', { class: 'num', text: String(e.sets.length) }), el('td', { class: 'num', text: fmtVol(e.vol) }))))),
-    el('tfoot', null, el('tr', null, el('th', { scope: 'row', text: '합계 · ' + list.length + '일' }), el('td', { class: 'num', text: nf0.format(list.reduce((t, d) => t + d.sets, 0)) }), el('td', { class: 'num', text: fmtVol(round2(list.reduce((t, d) => t + d.vol, 0))) })))));
-}
-/* 월별 총중량 표(12개월): 달을 누르면 그 달을 고른다 */
-function volMonthTable(tb, win, ym) {
-  const running = ymOf(todayStr()), rows = win.filter((mm) => { const a = idx.months.get(mm); return a && a.days; });
-  if (!rows.length) return;
-  const body = el('tbody');
-  for (const mm of rows) {
-    const a = idx.months.get(mm), p = idx.months.get(addMonths(mm, -1));
-    body.append(el('tr', { class: mm === ym ? 'on' : null },
-      el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', title: '이 달로 보기', onclick: () => { stats.ym = mm; renderStats(); } }, fmtYm(mm))),
-      el('td', { class: 'num', text: a.days + '일' }), el('td', { class: 'num', text: nf0.format(a.sets) }), el('td', { class: 'num', text: fmtVol(a.vol) }),
-      el('td', { class: 'num' }, mm === running ? '진행 중' : (p && pctDelta(a.vol, p.vol, true)) || '–')));
-  }
-  tb.append(el('table', { class: 'tbl' },
-    el('caption', { class: 'vh', text: '월별 합계' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '세트' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '전월 대비' }))),
-    body));
-}
-function renderExTable(ym, cur, cmp) {
-  const tb = clear($('tb-ex'));
-  $('ex-table-title').textContent = PL() + '종목별 변화';
-  $('ex-table-sub').textContent = fmtYm(ym) + '에 한 ' + PL() + '종목 · ' + (cmp.partial ? '최고 중량은 전월 전체, 총중량은 전월 1~' + cmp.cut + '일과 비교' : '증감은 전월과 비교한 값');
-  if (!cur || !cur.ex.size) { tb.append(el('p', { class: 'empty', text: '이 달에는 ' + PL() + '운동 기록이 없습니다.' })); return; }
-  const body = el('tbody');
-  for (const x of [...cur.ex.values()].sort((a, b) => b.vol - a.vol)) {
-    const pt = cmp.full ? cmp.full.ex.get(x.name) : null, pv = cmp.base ? cmp.base.ex.get(x.name) : null;
-    body.append(el('tr', { class: x.name === stats.ex ? 'on' : null },
-      el('th', { scope: 'row' }, el('button', { type: 'button', class: 'linkbtn', title: '아래 그래프에서 보기', onclick: () => { stats.ex = x.name; renderStats(); } }, x.name)),
-      el('td', { class: 'num', text: x.days + '일' }),
-      el('td', { class: 'num' }, fmtKg(x.top), pt ? el('span', { class: 'cell-delta' }, absDelta(x.top, pt.top, ' kg', true)) : null),
-      el('td', { class: 'num' }, fmtVol(x.vol), pv ? el('span', { class: 'cell-delta' }, pctDelta(x.vol, pv.vol, true)) : null)));
-  }
-  tb.append(el('table', { class: 'tbl' },
-    el('caption', { class: 'vh', text: fmtYm(ym) + ' 종목별 최고 중량과 총중량' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '종목' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
-    body));
-}
-function renderExDetail(ym) {
-  const name = stats.ex, card = $('ex-card');
-  renderRecent(name);
-  if (!name) { card.hidden = true; return; }
-  card.hidden = false;
-  $('ex-title').textContent = name;
-  fillPartSelect($('ex-part'), exPart(name));
-  const list = idx.byEx.get(name) || [];
-  const cm = idx.months.get(ym), pm = idx.months.get(addMonths(ym, -1));
-  const cx = cm ? cm.ex.get(name) : null, px = pm ? pm.ex.get(name) : null, first = list[0];
-  const facts = clear($('ex-facts'));
-  const fact = (dt, ...dd) => facts.append(el('div', null, el('dt', { text: dt }), el('dd', null, ...dd)));
-  fact(fmtYm(ym) + ' 최고 중량', cx ? fmtKg(cx.top) + ' kg' : '기록 없음');
-  fact('전월 대비', cx && px ? absDelta(cx.top, px.top, ' kg', true) : '–', cx && px ? el('small', { text: '전월 최고 ' + fmtKg(px.top) + ' kg' }) : null);
-  fact('첫 기록 대비', cx && first ? absDelta(cx.top, first.top, ' kg', true) : '–', first ? el('small', { text: fmtDate(first.date, { year: true, wd: 'none' }) + ' ' + fmtKg(first.top) + ' kg' }) : null);
-  fact('지금까지 운동한 날', list.length + '일', list.length ? el('small', { text: '역대 최고 중량 ' + fmtKg(Math.max(...list.map((s) => s.top))) + ' kg' }) : null);
+  if (focused) strip.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
 
-  const tb = clearList('tb-ses');
-  if (stats.mode === 'day') {
-    const n = daysInMonth(ym), ses = list.filter((s) => ymOf(s.date) === ym);
-    const xt = [1, 5, 10, 15, 20, 25, n >= 30 ? 30 : n].map((d) => ({ i: d - 1, text: String(d) }));
-    $('ch-top-cap').textContent = '최고 중량 (kg) · ' + fmtYm(ym) + ' 날짜별';
-    $('ch-exvol-cap').textContent = '총중량 (kg) · ' + fmtYm(ym) + ' 날짜별';
-    const tipOf = (s) => ({ title: fmtDate(s.date), rows: [['세트', s.sets.map(setText).join(' · '), 'long']] });
-    drawChart($('ch-top'), { type: 'line', slots: n, unit: 'kg', fmt: fmtKg, xt, aria: name + ' 날짜별 최고 중량 꺾은선그래프', empty: '이 달에는 이 종목 기록이 없습니다.',
-      pts: ses.map((s) => ({ i: +s.date.slice(8) - 1, v: s.top, tip: Object.assign(tipOf(s), { value: fmtKg(s.top) + ' kg' }) })) });
-    drawChart($('ch-exvol'), { type: 'bar', slots: n, unit: 'kg', xt, aria: name + ' 날짜별 총중량 막대그래프', empty: '이 달에는 이 종목 기록이 없습니다.',
-      pts: ses.map((s) => ({ i: +s.date.slice(8) - 1, v: s.vol, tip: Object.assign(tipOf(s), { value: fmtVol(s.vol) + ' kg' }) })) });
-    exDayTable(tb, ses, name, fmtYm(ym));
-  } else if (stats.mode === '3m') {
-    const sp = threeMonths(ym), ses = list.filter((s) => sp.has(s.date));
-    $('ch-top-cap').textContent = '최고 중량 (kg) · ' + sp.label + ' 날짜별';
-    $('ch-exvol-cap').textContent = '총중량 (kg) · ' + sp.label + ' 날짜별';
-    const tipOf = (s) => ({ title: fmtDate(s.date), rows: [['세트', s.sets.map(setText).join(' · '), 'long']] });
-    drawChart($('ch-top'), { type: 'line', slots: sp.slots, unit: 'kg', fmt: fmtKg, xt: sp.xt, seps: sp.seps, aria: name + ' ' + sp.label + ' 날짜별 최고 중량 꺾은선그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
-      pts: ses.map((s) => ({ i: sp.at(s.date), v: s.top, tip: Object.assign(tipOf(s), { value: fmtKg(s.top) + ' kg' }) })) });
-    drawChart($('ch-exvol'), { type: 'bar', slots: sp.slots, unit: 'kg', xt: sp.xt, seps: sp.seps, aria: name + ' ' + sp.label + ' 날짜별 총중량 막대그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
-      pts: ses.map((s) => ({ i: sp.at(s.date), v: s.vol, tip: Object.assign(tipOf(s), { value: fmtVol(s.vol) + ' kg' }) })) });
-    exDayTable(tb, ses.slice().reverse(), name, sp.label);
-  } else {
-    const win = monthWindow(ym, 12);
-    const xt = win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym }));
-    const rows = win.map((mm, i) => { const a = idx.months.get(mm), x = a ? a.ex.get(name) : null; return x ? { i, mm, x } : null; }).filter(Boolean);
-    $('ch-top-cap').textContent = '최고 중량 (kg) · 월별';
-    $('ch-exvol-cap').textContent = '총중량 (kg) · 월별';
-    const tipOf = (r) => ({ title: fmtYm(r.mm), rows: [['운동한 날', r.x.days + '일'], ['세트', nf0.format(r.x.sets) + '세트']] });
-    drawChart($('ch-top'), { type: 'line', slots: 12, unit: 'kg', fmt: fmtKg, xt, aria: name + ' 월별 최고 중량 꺾은선그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
-      pts: rows.map((r) => ({ i: r.i, v: r.x.top, tip: Object.assign(tipOf(r), { value: fmtKg(r.x.top) + ' kg' }) })) });
-    drawChart($('ch-exvol'), { type: 'bar', slots: 12, unit: 'kg', xt, aria: name + ' 월별 총중량 막대그래프', empty: '이 기간에는 이 종목 기록이 없습니다.',
-      pts: rows.map((r) => ({ i: r.i, v: r.x.vol, emph: r.mm === ym, tip: Object.assign(tipOf(r), { value: fmtVol(r.x.vol) + ' kg' }) })) });
-    exMonthTable(tb, rows, ym, name);
+  const groups = PARTS.map((p) => ({ p, all: idx.exList.filter((e) => exPart(e.name) === p) }));
+  groups.push({ p: CARDIO, all: idx.cardioList });
+  const shown = groups.filter((g) => g.all.length);
+  $('sum-hint').hidden = true;
+  if (!shown.length) { line.append(!store.hasData && store.phase === 'connecting' ? '기록을 불러오는 중입니다.' : '아직 운동 기록이 없습니다. 기록 화면에서 운동을 저장하면 여기에 한 종목과 안 한 종목이 정리됩니다.'); return; }
+  if (sel.key === 'month' && !sel.busy) { line.append('이 달에는 운동 기록이 없습니다.'); return; }
+
+  let nDone = 0, nOff = 0;
+  const body = el('tbody');
+  for (const g of shown) {
+    const cardio = g.p === CARDIO, of = (e) => x.items.get(g.p + '|' + e.name), t = x.groups.get(g.p);
+    const done = g.all.filter(of).sort((a, b) => of(b).dates.size - of(a).dates.size || of(b).sets - of(a).sets || of(b).sum - of(a).sum);
+    const off = g.all.filter((e) => !of(e)).sort((a, b) => (a.last !== b.last ? (a.last < b.last ? -1 : 1) : a.name.localeCompare(b.name, 'ko')));
+    nDone += done.length; nOff += off.length;
+    const nameOf = (e) => (cardio ? el('span', { class: 'ln-name', text: e.name }) : el('button', { type: 'button', class: 'ln-name', title: '이 종목의 최근 30회 보기', onclick: () => showExercise(e.name) }, e.name));
+    const amount = (v) => (cardio ? fmtDur(v.sum) : v.sum > 0 ? fmtVol(v.sum) + ' kg' : '맨몸');
+    body.append(el('tr', null,
+      el('th', { scope: 'row' }, el('span', { class: 'pt', text: g.p }), ' ', el('span', { class: 'ct' + (t ? '' : ' none'), text: (t ? t.dates.size : 0) + '회' }),
+        t ? el('small', { text: cardio ? fmtDur(t.sum) : nf0.format(t.sets) + '세트' + (t.sum > 0 ? ' · ' + fmtVol(t.sum) + '\u00a0kg' : '') }) : null),
+      el('td', { 'data-h': '한 종목' + (done.length ? ' ' + done.length + '개' : '') }, done.length ? el('ul', { class: 'lns' }, done.map((e) => { const v = of(e); return el('li', { class: 'ln' + (cardio ? ' cd' : '') }, nameOf(e), el('span', { class: 'ln-n', text: v.dates.size + '회' }), cardio ? null : el('span', { class: 'ln-s', text: nf0.format(v.sets) + '세트' }), el('span', { class: 'ln-v', text: amount(v) })); })) : el('p', { class: 'ln-none', text: '없음' })),
+      el('td', { class: 'off', 'data-h': '안 한 종목' + (off.length ? ' ' + off.length + '개' : '') }, off.length ? el('ul', { class: 'lns' }, off.map((e) => el('li', { class: 'ln' }, nameOf(e), el('span', { class: 'ln-d', title: '마지막으로 한 날 ' + fmtDate(e.last, { year: true }) }, el('span', { class: 'vh', text: '마지막으로 한 날 ' }), agoText(e.last))))) : el('p', { class: 'ln-none', text: '모두 했습니다' }))));
   }
+  const other = sel.key === 'month' ? [] : x.days.filter((d) => ymOf(d) !== ym);
+  line.append(el('b', { text: sel.name + ' ' + x.days.length + '회' }), (sel.key !== 'month' && x.days.length ? ' (' + x.days.map((d) => WD[parseYmd(d).dt.getDay()]).join('·') + ')' : '')
+    + (other.length ? ' · ' + +other[0].slice(5, 7) + '월 ' + other.length + '회 포함' : '') + (x.sets ? ' · ' + nDone + '종목 · ' + nf0.format(x.sets) + '세트' + (x.vol > 0 ? ' · ' + fmtVol(x.vol) + '\u00a0kg' : '') : ''));
+  const base = tally(sel.prev.from, sel.prev.to), dv = pctDelta(x.vol, base.vol, true);
+  if (!base.days.length) diff.append(sel.prev.name + ' 기록 없음');
+  else diff.append(sel.prev.name + ' 대비 횟수 ', absDelta(x.days.length, base.days.length, '회', true), dv ? ' · 총중량 ' : '', dv || '');
+  box.append(el('table', { class: 'sumtb' },
+    el('caption', { class: 'vh', text: sel.name + ' 부위별 한 종목과 안 한 종목' }),
+    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '부위' }), el('th', { scope: 'col' }, sel.at + ' 한 종목 ', el('b', { text: nDone + '개' })), el('th', { scope: 'col', class: 'off' }, sel.at + ' 안 한 종목 ', el('b', { text: nOff + '개' })))),
+    body));
+  $('sum-hint').hidden = false;
 }
-/* 고른 종목의 최근 30회: 고른 달·기간과 상관없이 가장 최근에 한 30일. 막대 하나가 한 번(그날 총중량), 표는 세트마다 중량×회수 */
+
+/* ── ② 고른 종목의 최근 30회 ──
+   고른 달과 상관없이 가장 최근에 한 30일. 막대 하나가 한 번(그날 총중량), 표는 세트마다 중량×회수 */
 const RECENT_N = 30;
-function renderRecent(name) {
-  const all = (name && idx.byEx.get(name)) || [], list = all.slice(-RECENT_N), tb = clearList('tb-recent');
+/* 표에서 종목을 누르면 그 종목으로 바꾸고 이 카드로 이동(다른 부위로 걸러 보던 중이면 전체로) */
+function showExercise(name) {
+  if (stats.part !== 'all' && exPart(name) !== stats.part) { stats.part = prefs.stPart = 'all'; savePrefs(); }
+  stats.ex = name; $('ex-rename').hidden = true; hideTip(); renderStats();
+  $('rc-card').scrollIntoView({ block: 'start' });
+  $('st-ex').focus({ preventScroll: true });
+}
+function renderExercise(ym) {
+  if (!stats.ex || (store.hasData && !idx.byEx.has(stats.ex))) {
+    const cur = idx.months.get(ym);
+    stats.ex = cur && cur.ex.size ? [...cur.ex.values()].reduce((a, b) => (b.vol > a.vol ? b : a)).name : (idx.exList[0] ? idx.exList[0].name : null);
+  }
+  const name = stats.ex, all = (name && idx.byEx.get(name)) || [], list = all.slice(-RECENT_N), tb = clearList('tb-recent');
   $('rc-card').hidden = !list.length;
   if (!list.length) return;
+  const groups = PARTS.map((p) => [p, idx.exList.filter((e) => exPart(e.name) === p).map((e) => e.name).sort((a, b) => a.localeCompare(b, 'ko'))]).filter((g) => g[1].length);
+  const sel = $('st-ex'), sig = JSON.stringify(groups);
+  if (sel.dataset.sig !== sig) { clear(sel); for (const [p, names] of groups) sel.append(el('optgroup', { label: p }, names.map((n) => el('option', { value: n, text: n })))); sel.dataset.sig = sig; }
+  sel.value = name;
+  fillPartSelect($('ex-part'), exPart(name));
+
   const bodyw = list.every((s) => !s.top), thisYear = todayStr().slice(0, 4);   // 맨몸 종목은 중량이 없으므로 회수로 그린다
   const dateText = (d) => fmtDate(d, { year: d.slice(0, 4) !== thisYear });
-  $('rc-title').textContent = name + ' 최근 ' + RECENT_N + '회';
-  $('rc-sub').textContent = '막대 하나가 운동 한 번 · ' + (bodyw ? '그날 회수 합계' : '그날 총중량 (중량 × 회수 합계, kg)') + ' · 종목은 위 ‘종목’ 칸에서 고릅니다' + (all.length < RECENT_N ? ' · 지금까지 ' + all.length + '회' : '');
+  const top = Math.max(...all.map((s) => s.top)), best = bestOf(all);
+  $('rc-sub').textContent = '막대 하나가 운동 한 번 (' + (bodyw ? '그날 회수 합계' : '그날 총중량, kg') + ') · 지금까지 ' + all.length + '회' + (top > 0 ? ' · 최고 중량 ' + fmtKg(top) + ' kg' : '') + ' · 하루 최고 ' + recAmount(best) + ' (' + shortDate(best.date) + ')';
   drawChart($('ch-recent'), { type: 'bar', slots: list.length < 10 ? 10 : list.length, unit: bodyw ? '회' : 'kg', fmt: bodyw ? (v) => nf0.format(v) : fmtVol, height: 220, labelAll: true, aria: name + ' 최근 ' + list.length + '회 ' + (bodyw ? '회수' : '하루 총중량') + ' 막대그래프',
     pts: list.map((s, i) => ({ i, v: bodyw ? s.reps : s.vol, tip: { title: dateText(s.date), value: bodyw ? nf0.format(s.reps) + '회' : fmtVol(s.vol) + ' kg', rows: s.sets.map((x, k) => [(k + 1) + '세트', (x.kg > 0 ? fmtKg(x.kg) + ' kg × ' : '맨몸 × ') + x.reps + '회']) } })),
-    xt: list.map((s, i) => ({ i, text: +s.date.slice(5, 7) + '/' + +s.date.slice(8) })) });
+    xt: list.map((s, i) => ({ i, text: shortDate(s.date) })) });
   const cols = Math.max(...list.map((s) => s.sets.length)), body = el('tbody');
   for (const s of list.slice().reverse()) body.append(el('tr', null,
     el('th', { scope: 'row' }, el('button', { type: 'button', class: 'linkbtn', title: '이 날 기록 열기', onclick: () => goLog(s.date) }, dateText(s.date))),
@@ -2492,34 +2204,84 @@ function renderRecent(name) {
       el('th', { scope: 'col', class: 'num', text: '회수 합계' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
     body));
 }
-/* 종목의 날짜별 표: 1개월은 날짜순, 3개월은 최근 날짜부터(길어서 칸 안에서 넘겨 봄) */
-function exDayTable(tb, ses, name, label) {
-  if (!ses.length) return;
-  if (stats.mode === '3m') longList(tb, name + ' ' + label + ' 날짜별 기록');
-  const body = el('tbody');
-  for (const s of ses) body.append(el('tr', null,
-    el('th', { scope: 'row' }, el('button', { type: 'button', class: 'linkbtn', title: '이 날 기록 열기', onclick: () => goLog(s.date) }, fmtDate(s.date)), el('span', { class: 'cell-sets' }, setSpans(s.sets))),
-    el('td', { class: 'num', text: fmtKg(s.top) }), el('td', { class: 'num', text: fmtVol(s.vol) })));
+/* 긴 표: 칸 안에서 넘겨 보게 하고 키보드로도 넘길 수 있게. clearList 는 비우면서 되돌린다 */
+function longList(tb, label) { tb.classList.add('long'); tb.tabIndex = 0; tb.setAttribute('role', 'region'); tb.setAttribute('aria-label', label); }
+function clearList(id) { const tb = clear($(id)); tb.classList.remove('long'); tb.scrollTop = 0; for (const a of ['tabindex', 'role', 'aria-label']) tb.removeAttribute(a); return tb; }
+
+/* ── ③ 기간별 총중량 ──
+   1개월·3개월은 하루에 막대 하나, 12개월은 한 달에 막대 하나. 유산소 그래프는 그 기간에 한 날이 있을 때만. 숫자 표는 접어 둔다 */
+/* 날짜별 그래프의 가로축: 칸 하나가 하루. 1개월은 날짜 눈금, 여러 달은 달이 바뀌는 곳에 구분선을 두고 달 이름과 15일을 적는다 */
+function daySpan(ym, n) {
+  const months = monthWindow(ym, n), d0 = months[0] + '-01', d1 = ym + '-' + pad2(daysInMonth(ym)), slots = dayDiff(d1, d0) + 1, xt = [], seps = [];
+  if (n === 1) for (const d of [1, 5, 10, 15, 20, 25, Math.min(30, slots)]) xt.push({ i: d - 1, text: String(d) });
+  else months.forEach((mm, k) => {
+    const i = dayDiff(mm + '-01', d0);
+    if (k) seps.push(i);
+    xt.push({ i, text: +mm.slice(5) + '월', sub: k === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '' }, { i: i + 14, text: '15', minor: true });
+  });
+  return { label: spanLabel(months[0], ym), slots, xt, seps, has: (date) => date >= d0 && date <= d1, at: (date) => dayDiff(date, d0) };
+}
+function renderTrend(ym) {
+  const monthly = stats.mode === 'month', now = ymOf(todayStr()), fig = $('cd-fig');
+  let label, axis, rows, vol, cardio;
+  if (monthly) {
+    const win = monthWindow(ym, 12);
+    label = spanLabel(win[0], ym);
+    axis = { slots: 12, xt: win.map((mm, i) => ({ i, text: +mm.slice(5) + '월', sub: i === 0 || mm.slice(5) === '01' ? mm.slice(0, 4) : '', strong: mm === ym })) };
+    rows = win.map((mm, i) => ({ i, mm, m: idx.months.get(mm) })).filter((r) => r.m);
+    const tip = (r, value, more) => ({ title: fmtYm(r.mm) + (r.mm === now ? ' (오늘까지)' : ''), value, rows: more });
+    vol = rows.filter((r) => r.m.days).map((r) => ({ i: r.i, v: r.m.vol, emph: r.mm === ym, tip: tip(r, fmtVol(r.m.vol) + ' kg', [['횟수', r.m.adays + '회'], ['세트', nf0.format(r.m.sets) + '세트']]) }));
+    cardio = rows.filter((r) => r.m.cmin).map((r) => ({ i: r.i, v: r.m.cmin, emph: r.mm === ym, n: r.m.cdays, tip: tip(r, fmtDur(r.m.cmin), [['횟수', r.m.cdays + '회']]) }));
+  } else {
+    const sp = daySpan(ym, stats.mode === '3m' ? 3 : 1);
+    label = sp.label; axis = { slots: sp.slots, xt: sp.xt, seps: sp.seps };
+    rows = idx.days.filter((d) => sp.has(d.date));
+    vol = rows.filter((d) => d.entries.length).map((d) => ({ i: sp.at(d.date), v: d.vol, tip: { title: fmtDate(d.date), value: fmtVol(d.vol) + ' kg', rows: d.entries.map((e) => [e.name, recAmount(e)]) } }));
+    cardio = rows.filter((d) => d.cmin).map((d) => ({ i: sp.at(d.date), v: d.cmin, n: 1, tip: { title: fmtDate(d.date), value: fmtDur(d.cmin), rows: d.cardio.map((c) => [c.name, fmtMin(c.min)]) } }));
+  }
+  const title = (monthly ? '월별 ' : '날짜별 ') + PL() + '총중량', none = stats.mode === 'day' ? '이 달에는 ' : '이 기간에는 ', sum = (list) => round2(list.reduce((t, p) => t + p.v, 0));
+  $('vol-title').textContent = title;
+  $('vol-sub').textContent = label + (vol.length ? ' · 합계 ' + fmtVol(sum(vol)) + ' kg' : '');
+  drawChart($('ch-vol'), Object.assign({ type: 'bar', unit: 'kg', pts: vol, aria: label + ' ' + title + ' 막대그래프', empty: none + PL() + '근력 운동 기록이 없습니다.' }, axis));
+  fig.hidden = !cardio.length;
+  if (cardio.length) {
+    $('cd-cap').textContent = '유산소 시간 · 합계 ' + fmtDur(sum(cardio)) + ', ' + cardio.reduce((t, p) => t + p.n, 0) + '회';
+    drawChart($('ch-cardio'), Object.assign({ type: 'bar', unit: '분', fmt: (v) => nf0.format(v), height: 150, pts: cardio, aria: label + ' 유산소 시간 막대그래프' }, axis));
+  }
+
+  const tb = clearList('tb-vol'), num = (v, f) => el('td', { class: 'num', text: v ? (f || nf0.format)(v) : '–' }), head = (text) => el('th', { scope: 'col', class: 'num', text });
+  $('vol-more').hidden = !rows.length;
+  if (!rows.length) return;
+  const byEx = stats.part !== 'all', body = el('tbody');
+  for (const r of rows.slice().reverse()) {
+    if (monthly) {
+      const p = idx.months.get(addMonths(r.mm, -1));
+      body.append(el('tr', { class: r.mm === ym ? 'on' : null },
+        el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', title: '이 달로 보기', onclick: () => pickStatsMonth(r.mm) }, fmtYm(r.mm))),
+        num(r.m.adays), num(r.m.sets), num(r.m.vol, fmtVol), el('td', { class: 'num' }, r.mm === now ? '진행 중' : (p && pctDelta(r.m.vol, p.vol, true)) || '–'), cardio.length ? num(r.m.cmin) : null));
+    } else body.append(el('tr', null,
+      el('th', { scope: 'row', class: 'nw' }, el('button', { type: 'button', class: 'linkbtn', title: '이 날 기록 열기', onclick: () => goLog(r.date) }, fmtDate(r.date))),
+      el('td', { text: (byEx ? r.entries.map((e) => e.name).join(', ') : partsOfDay(r).join('·')) || '–' }), num(r.sets), num(r.vol, fmtVol), cardio.length ? num(r.cmin) : null));
+  }
+  longList(tb, label + ' ' + title + ' 표');
   tb.append(el('table', { class: 'tbl' },
-    el('caption', { class: 'vh', text: name + ' ' + label + ' 날짜별 기록' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '날짜 · 세트 (중량×회수)' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
+    el('caption', { class: 'vh', text: label + ' ' + title }),
+    el('thead', null, el('tr', null, el('th', { scope: 'col', text: monthly ? '월' : '날짜' }), monthly ? head('횟수') : el('th', { scope: 'col', text: byEx ? '종목' : '부위' }), head('세트'), head('총중량 (kg)'), monthly ? head('전월 대비') : null, cardio.length ? head('유산소 (분)') : null)),
     body));
 }
-/* 종목의 월별 표(12개월, rows: [{ mm, x }]): 고른 달 줄을 칠한다 */
-function exMonthTable(tb, rows, ym, name) {
-  if (!rows.length) return;
-  const running = ymOf(todayStr()), body = el('tbody');
-  rows.forEach((r) => {
-    const pm2 = idx.months.get(addMonths(r.mm, -1)), p = pm2 ? pm2.ex.get(name) || null : null;
-    body.append(el('tr', { class: r.mm === ym ? 'on' : null },
-      el('th', { scope: 'row', class: 'nw', text: fmtYm(r.mm) }), el('td', { class: 'num', text: r.x.days + '일' }),
-      el('td', { class: 'num' }, fmtKg(r.x.top), p ? el('span', { class: 'cell-delta' }, absDelta(r.x.top, p.top, ' kg', true)) : null),
-      el('td', { class: 'num' }, fmtVol(r.x.vol), r.mm === running ? el('span', { class: 'cell-delta', text: '진행 중' }) : p ? el('span', { class: 'cell-delta' }, pctDelta(r.x.vol, p.vol, true)) : null)));
-  });
-  tb.append(el('table', { class: 'tbl' },
-    el('caption', { class: 'vh', text: name + ' 월별 기록' }),
-    el('thead', null, el('tr', null, el('th', { scope: 'col', text: '월' }), el('th', { scope: 'col', class: 'num', text: '운동한 날' }), el('th', { scope: 'col', class: 'num', text: '최고 중량 (kg)' }), el('th', { scope: 'col', class: 'num', text: '총중량 (kg)' }))),
-    body));
+/* 부위별 합계(엑셀용): 부위마다 운동한 날·세트·총중량·종목 */
+function partAgg(test) {
+  const out = new Map();
+  for (const d of idx.days) {
+    if (!test(d.date)) continue;
+    for (const e of d.entries) {
+      const p = exPart(e.name);
+      let x = out.get(p);
+      if (!x) out.set(p, x = { part: p, dates: new Set(), sets: 0, vol: 0, ex: new Set() });
+      x.dates.add(d.date); x.sets += e.sets.length; x.vol = round2(x.vol + e.vol); x.ex.add(e.name);
+    }
+  }
+  return out;
 }
 function renameExercise(from, raw) {
   const to = cleanName(raw);
@@ -3147,8 +2909,8 @@ function bind() {
   $('bk-open').addEventListener('click', () => $('bk-file').click());
   $('bk-file').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; importBackup(f); });
 
-  $('st-prev').addEventListener('click', () => { stats.ym = addMonths(stats.ym, -1); renderStats(); });
-  $('st-next').addEventListener('click', () => { stats.ym = addMonths(stats.ym, 1); renderStats(); });
+  $('st-prev').addEventListener('click', () => pickStatsMonth(addMonths(stats.ym, -1)));
+  $('st-next').addEventListener('click', () => pickStatsMonth(addMonths(stats.ym, 1)));
   $('st-mode').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b || !ST_MODES.includes(b.dataset.mode)) return;
@@ -3231,7 +2993,7 @@ function start(hot) {
     draft.rows = d.rows.slice(0, 20).map((x) => ({ kg: String((x && x.kg) == null ? '' : x.kg).slice(0, 7), reps: String((x && x.reps) == null ? '' : x.reps).slice(0, 3) }));
     draft.dirty = !!d.dirty; draft.local = !!d.dirty || !!d.local;
   }
-  if (hot.stats && /^\d{4}-\d{2}$/.test(hot.stats.ym)) { stats.ym = hot.stats.ym; stats.mode = ST_MODES.includes(hot.stats.mode) ? hot.stats.mode : 'day'; stats.ex = typeof hot.stats.ex === 'string' ? hot.stats.ex : null; if (PARTS.includes(hot.stats.part)) stats.part = hot.stats.part; }
+  if (hot.stats && /^\d{4}-\d{2}$/.test(hot.stats.ym)) { stats.ym = hot.stats.ym; stats.mode = ST_MODES.includes(hot.stats.mode) ? hot.stats.mode : 'day'; stats.ex = typeof hot.stats.ex === 'string' ? hot.stats.ex : null; if (PARTS.includes(hot.stats.part)) stats.part = hot.stats.part; if (typeof hot.stats.wk === 'string') stats.wk = hot.stats.wk; }
   if (hot.body && parseYmd(hot.body.date)) { bform.date = hot.body.date; for (const [k] of BF) bform[k] = String(hot.body[k] == null ? '' : hot.body[k]).slice(0, 6); bform.local = !!hot.body.local; if (['3m', '6m', '1y', 'all'].includes(hot.body.range)) bview.range = hot.body.range; }
   bind();
   renderLog();
@@ -3250,7 +3012,7 @@ if (hotApi && typeof hotApi.snapshot === 'function') {
   hotApi.snapshot(() => ({
     tab: view.tab, date: view.date,
     draft: draft.name ? { date: view.date, name: draft.name, rows: draft.rows, dirty: draft.dirty, local: draft.local, at: Date.now(), part: partPick.get(draft.name) } : null,
-    stats: { ym: stats.ym, mode: stats.mode, ex: stats.ex, part: stats.part },
+    stats: { ym: stats.ym, mode: stats.mode, ex: stats.ex, part: stats.part, wk: stats.wk },
     body: { date: bform.date, weight: bform.weight, muscle: bform.muscle, fat: bform.fat, local: bform.local, range: bview.range },
   }));
 }
